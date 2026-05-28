@@ -459,8 +459,8 @@
         },
         "column_T3Qnij": {
           "type": "column",
+          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/rn-image_picker_lib_temp_6eddb9a5-0bd4-4a1e-837c-c5c4fcb462ef.png",
             "title": "Lychee Black Tea and Honey",
             "text": "",
             "link_label": "More Details",
@@ -469,8 +469,8 @@
         },
         "column_CfpnXm": {
           "type": "column",
+          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/rn-image_picker_lib_temp_ec9adca8-66a3-4361-9fa0-94c12787fd29.png",
             "title": "Tea Mixed Case",
             "text": "",
             "link_label": "More Details",
@@ -547,9 +547,7 @@
         },
         "instagram_VGHiz7": {
           "type": "Instagram",
-          "settings": {
-            "img": "shopify://shop_images/rn-image_picker_lib_temp_b764d1a0-e402-472d-8545-0d5e685c0a8f.jpg"
-          }
+          "settings": {}
         },
         "instagram_irimBF": {
           "type": "Instagram",
