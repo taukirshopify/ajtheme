@@ -464,3 +464,28 @@ html { scroll-padding-top: calc(var(--aji-header-h) + 10px); }
   .aji-product__frame--nutrition { padding: 54px 12px 66px; }
   .aji-product__frame--nutrition .aji-nf, .aji-product__frame--nutrition .aji-nf__note { zoom: .86; }
 }
+
+/* ---------- Subscribe & save (snippets/aji-purchase-options.liquid, both product forms) ---------- */
+.aji-plans { margin: 0 0 20px; }
+.aji-plans__set { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.aji-plans__set[hidden] { display: none; }
+.aji-plans__legend { margin: 0 0 10px; padding: 0; font-size: 12px; font-weight: 600; }
+.aji-plan { display: block; border: 1px solid #a7b09c; border-radius: var(--aji-radius); transition: border-color .2s, background-color .2s; }
+.aji-plan:has(.aji-plan__radio:checked) { border-color: var(--aji-ink); background: rgba(255, 255, 255, .5); }
+.aji-plan__row { display: flex; align-items: center; gap: 10px; padding: 14px 16px; font-size: 14px; cursor: pointer; }
+.aji-plan__radio { flex: 0 0 auto; width: 18px; height: 18px; margin: 0 4px 0 0; accent-color: var(--aji-ink); cursor: pointer; }
+.aji-plan__name { font-weight: 600; }
+.aji-plan__save { padding: 3px 9px; border-radius: 20px; background: var(--aji-meadow); color: var(--aji-olive); font-size: 11px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
+.aji-plan__save[hidden] { display: none; }
+.aji-plan__price { margin-left: auto; font-weight: 500; white-space: nowrap; }
+.aji-plan__details { display: none; padding: 0 16px 16px 48px; font-size: 13px; color: var(--aji-muted); }
+.aji-plan.is-selected .aji-plan__details { display: block; }
+.aji .aji-plan__label { display: block; margin: 0 0 6px; font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--aji-ink); }
+.aji-plan__select { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a7b09c; border-radius: var(--aji-radius); background: transparent; color: var(--aji-ink); font: inherit; font-size: 14px; }
+.aji .aji-plan__desc { margin: 10px 0 0; line-height: 1.5; }
+.aji-plan__desc[hidden] { display: none; }
+.aji .aji-plan__policy { display: inline-block; margin-top: 8px; color: var(--aji-ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 700px) {
+  .aji-plan__row { gap: 8px; padding: 13px 14px; }
+  .aji-plan__details { padding: 0 14px 14px 44px; }
+}

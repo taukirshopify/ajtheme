@@ -1,0 +1,101 @@
+{%- comment -%}
+  Subscribe & save: purchase options for the AJI product forms (home "AJI featured product" and the
+  "AJI product page"). Shows only when the product has selling plans, which a subscription app such as
+  Shopify Subscriptions creates; plan names, frequencies, discounts and descriptions come from that app.
+  Render it inside the product form: the hidden "selling_plan" input sends the chosen plan to the cart.
+  Pass: product, variant (the selected variant), prefix (unique per section, e.g. section.id).
+  assets/aji.js keeps the input, the price and the plan details in step with the choice.
+{%- endcomment -%}
+{%- if product.selling_plan_groups.size > 0 -%}
+  {%- assign current = variant | default: product.selected_or_first_available_variant -%}
+  <div class="aji-plans" data-aji-plans>
+    <input type="hidden" name="selling_plan" value="" data-aji-plan-input>
+    {%- for plan_variant in product.variants -%}
+      {%- if plan_variant.selling_plan_allocations.size == 0 -%}{%- continue -%}{%- endif -%}
+      {%- liquid
+        assign radio_name = 'aji-plan-' | append: prefix | append: '-' | append: plan_variant.id
+        assign one_time_compare = ''
+        if plan_variant.compare_at_price > plan_variant.price
+          assign one_time_compare = plan_variant.compare_at_price | money
+        endif
+        assign group_ids = plan_variant.selling_plan_allocations | map: 'selling_plan_group_id' | uniq
+      -%}
+      <fieldset class="aji-plans__set" data-aji-plans-variant="{{ plan_variant.id }}"{% unless plan_variant.id == current.id %} hidden disabled{% endunless %}>
+        <legend class="aji-plans__legend">{{ 'aji.plans.legend' | t }}</legend>
+        {%- unless product.requires_selling_plan -%}
+          <label class="aji-plan">
+            <span class="aji-plan__row">
+              <input class="aji-plan__radio" type="radio" name="{{ radio_name }}" value="" data-price="{{ plan_variant.price | money | escape }}" data-compare="{{ one_time_compare | escape }}" checked>
+              <span class="aji-plan__name">{{ 'aji.plans.one_time' | t }}</span>
+              <span class="aji-plan__price">{{ plan_variant.price | money }}</span>
+            </span>
+          </label>
+        {%- endunless -%}
+        {%- for group_id in group_ids -%}
+          {%- liquid
+            assign group = product.selling_plan_groups | where: 'id', group_id | first
+            assign allocations = plan_variant.selling_plan_allocations | where: 'selling_plan_group_id', group_id
+            assign first_allocation = allocations | first
+            assign checked = false
+            if product.requires_selling_plan and forloop.first
+              assign checked = true
+            endif
+            assign select_id = radio_name | append: '-' | append: forloop.index
+          -%}
+          {%- capture plan_options -%}
+            {%- for allocation in allocations -%}
+              {%- liquid
+                assign adjustment = allocation.selling_plan.price_adjustments | first
+                assign save = ''
+                if adjustment.value_type == 'percentage' and adjustment.value > 0
+                  assign save_amount = adjustment.value | append: '%'
+                  assign save = 'aji.plans.save' | t: amount: save_amount
+                elsif allocation.compare_at_price > allocation.price
+                  assign save_amount = allocation.compare_at_price | minus: allocation.price | money
+                  assign save = 'aji.plans.save' | t: amount: save_amount
+                endif
+                assign compare = ''
+                if allocation.compare_at_price > allocation.price
+                  assign compare = allocation.compare_at_price | money
+                endif
+                if forloop.first
+                  assign first_save = save
+                  assign first_compare = compare
+                endif
+              -%}
+              <option value="{{ allocation.selling_plan.id }}" data-price="{{ allocation.price | money | escape }}" data-compare="{{ compare | escape }}" data-per-delivery="{{ allocation.per_delivery_price | money | escape }}" data-save="{{ save | escape }}">
+                {{- allocation.selling_plan.name | escape -}}
+              </option>
+            {%- endfor -%}
+          {%- endcapture -%}
+          <div class="aji-plan aji-plan--group{% if checked %} is-selected{% endif %}" data-aji-plan-group>
+            <label class="aji-plan__row">
+              <input class="aji-plan__radio" type="radio" name="{{ radio_name }}" value="{{ first_allocation.selling_plan.id }}" data-price="{{ first_allocation.price | money | escape }}" data-compare="{{ first_compare | escape }}"{% if checked %} checked{% endif %}>
+              <span class="aji-plan__name">{{ group.name | escape }}</span>
+              <span class="aji-plan__save" data-aji-plan-save{% if first_save == blank %} hidden{% endif %}>{{ first_save }}</span>
+              <span class="aji-plan__price" data-aji-plan-price>{{ first_allocation.per_delivery_price | money }}</span>
+            </label>
+            <div class="aji-plan__details">
+              {%- if allocations.size > 1 -%}
+                <label class="aji-plan__label" for="{{ select_id }}">{{ 'aji.plans.frequency' | t }}</label>
+                <select class="aji-plan__select" id="{{ select_id }}" data-aji-plan-select>
+                  {{- plan_options -}}
+                </select>
+              {%- else -%}
+                <p class="aji-plan__label">{{ first_allocation.selling_plan.name | escape }}</p>
+              {%- endif -%}
+              {%- for allocation in allocations -%}
+                {%- if allocation.selling_plan.description != blank -%}
+                  <p class="aji-plan__desc" data-aji-plan-desc="{{ allocation.selling_plan.id }}"{% unless forloop.first %} hidden{% endunless %}>{{ allocation.selling_plan.description | escape }}</p>
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if shop.subscription_policy != blank -%}
+                <a class="aji-plan__policy" href="{{ shop.subscription_policy.url }}">{{ 'aji.plans.policy' | t }}</a>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </fieldset>
+    {%- endfor -%}
+  </div>
+{%- endif -%}

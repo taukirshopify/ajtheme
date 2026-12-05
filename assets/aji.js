@@ -1,4 +1,4 @@
-/* AJI Tea: small behaviours for the aji-* sections (mobile menu, product photos, quantity, variants). */
+/* AJI Tea: small behaviours for the aji-* sections (mobile menu, product photos, quantity, variants, Subscribe & save). */
 (() => {
   const closeMenus = (except) => {
     document.querySelectorAll('.aji-menu[open]').forEach((menu) => {
@@ -52,20 +52,67 @@
     wrapper.querySelector('[data-aji-qty="1"]').setAttribute('aria-disabled', String(value >= max));
   }
 
-  // Products with several variants: keep the price and the button in step with the chosen variant.
+  // The price in the buy box: the variant's, or the chosen subscription's (with the one-time price struck through).
+  function setPrice(form, price, compare) {
+    const target = form && form.querySelector('[data-aji-price]');
+    if (!target || !price) return;
+    target.textContent = '';
+    if (compare) {
+      const was = document.createElement('s');
+      was.textContent = compare;
+      target.append(was, ' ');
+    }
+    target.append(price);
+  }
+
+  // Subscribe & save (snippets/aji-purchase-options.liquid): keep the hidden selling_plan input, the price and
+  // the plan details in step with the chosen option. `force` also resets the price for "One-time purchase".
+  function syncPlans(plans, force) {
+    if (!plans) return;
+    const input = plans.querySelector('[data-aji-plan-input]');
+    const set = plans.querySelector('[data-aji-plans-variant]:not([hidden])');
+    const radio = set ? set.querySelector('.aji-plan__radio:checked') : null;
+    input.value = radio ? radio.value : '';
+    plans.querySelectorAll('[data-aji-plan-group]').forEach((group) => {
+      group.classList.toggle('is-selected', !!radio && group.contains(radio));
+    });
+    if (radio && (radio.value || force)) setPrice(plans.closest('form'), radio.dataset.price, radio.dataset.compare);
+  }
+
+  function choosePlanOption(select) {
+    const option = select.selectedOptions[0];
+    const group = select.closest('[data-aji-plan-group]');
+    if (!option || !group) return;
+    const radio = group.querySelector('.aji-plan__radio');
+    radio.value = option.value;
+    radio.dataset.price = option.dataset.price;
+    radio.dataset.compare = option.dataset.compare;
+    radio.checked = true;
+    group.querySelector('[data-aji-plan-price]').textContent = option.dataset.perDelivery;
+    const save = group.querySelector('[data-aji-plan-save]');
+    save.textContent = option.dataset.save;
+    save.hidden = !option.dataset.save;
+    group.querySelectorAll('[data-aji-plan-desc]').forEach((desc) => {
+      desc.hidden = desc.dataset.ajiPlanDesc !== option.value;
+    });
+    syncPlans(group.closest('[data-aji-plans]'), true);
+  }
+
+  // Products with several variants: keep the price, the button and the subscription options in step with the
+  // chosen variant.
   function syncVariant(select) {
     const option = select.selectedOptions[0];
     const form = select.closest('form');
     if (!option || !form) return;
-    const price = form.querySelector('[data-aji-price]');
-    if (price) {
-      price.textContent = '';
-      if (option.dataset.compare) {
-        const was = document.createElement('s');
-        was.textContent = option.dataset.compare;
-        price.append(was, ' ');
-      }
-      price.append(option.dataset.price);
+    setPrice(form, option.dataset.price, option.dataset.compare);
+    const plans = form.querySelector('[data-aji-plans]');
+    if (plans) {
+      plans.querySelectorAll('[data-aji-plans-variant]').forEach((set) => {
+        const match = set.dataset.ajiPlansVariant === option.value;
+        set.hidden = !match;
+        set.disabled = !match;
+      });
+      syncPlans(plans, false);
     }
     const button = form.querySelector('button[type="submit"]');
     if (button) {
@@ -80,9 +127,14 @@
     const wrapper = event.target.closest('.aji-qty');
     if (wrapper) syncQuantity(wrapper);
     if (event.target.matches('[data-aji-variant]')) syncVariant(event.target);
+    if (event.target.matches('.aji-plan__radio')) syncPlans(event.target.closest('[data-aji-plans]'), true);
+    if (event.target.matches('[data-aji-plan-select]')) choosePlanOption(event.target);
   });
 
-  const init = () => document.querySelectorAll('.aji-qty').forEach(syncQuantity);
+  const init = () => {
+    document.querySelectorAll('.aji-qty').forEach(syncQuantity);
+    document.querySelectorAll('[data-aji-plans]').forEach((plans) => syncPlans(plans, false));
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
   document.addEventListener('shopify:section:load', init);

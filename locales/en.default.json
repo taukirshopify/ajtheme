@@ -457,6 +457,13 @@
       "amount_per_serving": "Amount per serving",
       "calories": "Calories",
       "daily_value": "% Daily Value*"
+    },
+    "plans": {
+      "legend": "Purchase options",
+      "one_time": "One-time purchase",
+      "save": "Save {{ amount }}",
+      "frequency": "Delivery frequency",
+      "policy": "Subscription policy"
     }
   }
 }

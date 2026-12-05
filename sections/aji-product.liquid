@@ -74,7 +74,7 @@
                 <span class="aji-pack__detail">{{ section.settings.pack_detail | escape }}</span>
               {%- endif -%}
             </div>
-            <span class="aji-price">
+            <span class="aji-price" data-aji-price>
               {%- if variant.compare_at_price > variant.price -%}
                 <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
                 <s>{{ variant.compare_at_price | money }}</s>
@@ -85,6 +85,9 @@
           </div>
           {%- if section.settings.show_installments -%}
             <div class="aji-installments">{{ form | payment_terms }}</div>
+          {%- endif -%}
+          {%- if section.settings.show_selling_plans -%}
+            {%- render 'aji-purchase-options', product: product, variant: variant, prefix: section.id -%}
           {%- endif -%}
           <div class="aji-purchase">
             <div class="aji-qty">
@@ -171,6 +174,7 @@
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Get the good stuff" },
     { "type": "range", "id": "max_quantity", "min": 1, "max": 48, "step": 1, "label": "Most cases per order", "default": 24 },
     { "type": "checkbox", "id": "show_installments", "label": "Show Shop Pay Installments message", "default": true },
+    { "type": "checkbox", "id": "show_selling_plans", "label": "Show subscription options", "info": "Shows Subscribe & save choices when the product has subscription plans (set them up in the Shopify Subscriptions app).", "default": true },
     { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout buttons", "default": false },
     { "type": "text", "id": "note", "label": "Note under the button", "default": "Shipping and taxes calculated at checkout." },
     { "type": "text", "id": "link_label", "label": "Product page link", "default": "Full product details" },

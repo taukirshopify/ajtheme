@@ -128,6 +128,9 @@
         {%- if section.settings.show_installments -%}
           <div class="aji-installments">{{ form | payment_terms }}</div>
         {%- endif -%}
+        {%- if section.settings.show_selling_plans -%}
+          {%- render 'aji-purchase-options', product: product, variant: variant, prefix: section.id -%}
+        {%- endif -%}
 
         <div class="aji-purchase">
           <div class="aji-qty">
@@ -247,6 +250,7 @@
     { "type": "text", "id": "button_label", "label": "Button label", "info": "Leave empty for Add to cart.", "default": "Get the good stuff" },
     { "type": "range", "id": "max_quantity", "min": 1, "max": 48, "step": 1, "label": "Most items per order", "default": 24 },
     { "type": "checkbox", "id": "show_installments", "label": "Show Shop Pay Installments message", "default": true },
+    { "type": "checkbox", "id": "show_selling_plans", "label": "Show subscription options", "info": "Shows Subscribe & save choices when the product has subscription plans (set them up in the Shopify Subscriptions app).", "default": true },
     { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout buttons", "default": true },
     { "type": "text", "id": "note", "label": "Note under the button", "default": "Shipping and taxes calculated at checkout." }
   ],

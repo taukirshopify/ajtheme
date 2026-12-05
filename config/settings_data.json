@@ -231,6 +231,13 @@
       },
       "aji-footer": {
         "type": "aji-footer",
+        "settings": {
+          "wordmark": "Aji Tea",
+          "tagline": "Real tea. Real honey. A little sip of home.",
+          "copyright": "Sip something good.",
+          "show_policies": true,
+          "show_payment_icons": false
+        },
         "blocks": {
           "explore": {
             "type": "links",
@@ -252,14 +259,7 @@
         "block_order": [
           "explore",
           "hello"
-        ],
-        "settings": {
-          "wordmark": "Aji Tea",
-          "tagline": "Real tea. Real honey. A little sip of home.",
-          "copyright": "Sip something good.",
-          "show_policies": true,
-          "show_payment_icons": false
-        }
+        ]
       }
     },
     "content_for_index": [],
