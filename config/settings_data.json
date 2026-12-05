@@ -208,6 +208,57 @@
           "social": "",
           "social1": "https://www.instagram.com/drinkajitea"
         }
+      },
+      "aji-announcement": {
+        "type": "aji-announcement",
+        "settings": {
+          "show": true,
+          "text": "Indonesian roots. Everyday refreshment.",
+          "text_secondary": "Brewed with real tea & real honey."
+        }
+      },
+      "aji-header": {
+        "type": "aji-header",
+        "settings": {
+          "logo": "shopify://shop_images/Logo_bee_White_Background_2.png",
+          "logo_width": 96,
+          "menu": "aji-header",
+          "shop_label": "Shop AJI",
+          "shop_link": "/#tea",
+          "show_account": false
+        }
+      },
+      "aji-footer": {
+        "type": "aji-footer",
+        "settings": {
+          "wordmark": "Aji Tea",
+          "tagline": "Real tea. Real honey. A little sip of home.",
+          "copyright": "Sip something good.",
+          "show_policies": true,
+          "show_payment_icons": false
+        },
+        "blocks": {
+          "explore": {
+            "type": "links",
+            "settings": {
+              "heading": "Explore",
+              "menu": "aji-footer-explore",
+              "show_icons": true
+            }
+          },
+          "hello": {
+            "type": "links",
+            "settings": {
+              "heading": "Say hello",
+              "menu": "aji-footer-hello",
+              "show_icons": true
+            }
+          }
+        },
+        "block_order": [
+          "explore",
+          "hello"
+        ]
       }
     },
     "content_for_index": []
