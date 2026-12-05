@@ -6,6 +6,7 @@
   assign image_2 = section.settings.image_2
   assign alt_1 = image_1.alt | default: product.title
   assign alt_2 = image_2.alt | default: section.settings.image_2_label
+  assign icon_2 = section.settings.image_2_icon | default: 'cans'
   assign form_id = 'aji-product-form-' | append: section.id
   assign nutrition = section.blocks | where: 'type', 'nutrition' | first
   assign max_qty = section.settings.max_quantity
@@ -39,7 +40,7 @@
       <div class="aji-photo-options" role="group" aria-label="{{ 'aji.product_images' | t }}">
         <button type="button" data-aji-photo="1" aria-pressed="true">{%- render 'aji-icon', name: 'can' -%}{{ section.settings.image_1_label | escape }}</button>
         {%- if image_2 != blank -%}
-          <button type="button" data-aji-photo="2" aria-pressed="false">{%- render 'aji-icon', name: 'cans' -%}{{ section.settings.image_2_label | escape }}</button>
+          <button type="button" data-aji-photo="2" aria-pressed="false">{%- render 'aji-icon', name: icon_2 -%}{{ section.settings.image_2_label | escape }}</button>
         {%- endif -%}
         {%- if nutrition -%}
           <button type="button" data-aji-photo="nutrition" aria-pressed="false">{%- render 'aji-icon', name: 'label' -%}{{ nutrition.settings.button_label | default: nutrition.settings.title | escape }}</button>
@@ -149,7 +150,15 @@
     { "type": "image_picker", "id": "image_1", "label": "First image", "info": "Leave empty to use the product's featured image." },
     { "type": "text", "id": "image_1_label", "label": "First image button", "default": "The tea" },
     { "type": "image_picker", "id": "image_2", "label": "Second image", "info": "Adds buttons to switch between the images." },
-    { "type": "text", "id": "image_2_label", "label": "Second image button", "default": "Nutrition label" },
+    { "type": "text", "id": "image_2_label", "label": "Second image button", "default": "Drink local" },
+    { "type": "select", "id": "image_2_icon", "label": "Second image button icon", "options": [
+      { "value": "cans", "label": "Two cans" },
+      { "value": "can", "label": "Can" },
+      { "value": "home", "label": "Home" },
+      { "value": "store", "label": "Shop" },
+      { "value": "leaf", "label": "Leaf" },
+      { "value": "jasmine", "label": "Jasmine flower" }
+    ], "default": "cans" },
     { "type": "text", "id": "tag", "label": "Image label", "default": "Meet your fridge staple" },
     { "type": "header", "content": "Text" },
     { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "The original AJI" },
