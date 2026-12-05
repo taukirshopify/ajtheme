@@ -66,8 +66,7 @@
         "product": "tea-iced-tea-jasmine-green-tea-honey-12pk-12oz",
         "image_1": "shopify://shop_images/aji-tea-jasmine-green-tea-honey-promo.png",
         "image_1_label": "The tea",
-        "image_2": "shopify://shop_images/aji-tea-jasmine-green-tea-honey-nutrition.jpg",
-        "image_2_label": "Nutrition label",
+        "image_2_label": "Front & back",
         "tag": "Meet your fridge staple",
         "eyebrow": "The original AJI",
         "heading": "<p>Jasmine green tea.</p><p><em>Honey, yes.</em></p>",
@@ -85,9 +84,10 @@
       },
       "blocks": {
         "inside": { "type": "accordion", "settings": { "title": "What’s inside?", "content": "<p>Filtered water, jasmine green tea, honey, lemon juice. Naturally contains caffeine from green tea (66 mg per can). Honey is the only sweetener; this is not a sugar-free drink.</p>" } },
-        "enjoy": { "type": "accordion", "settings": { "title": "How to enjoy", "content": "<p>Store in a cool, dry place. Refrigerate and enjoy cold, straight from the can or poured over ice. Try a lemon slice for an extra citrus finish.</p>" } }
+        "enjoy": { "type": "accordion", "settings": { "title": "How to enjoy", "content": "<p>Store in a cool, dry place. Refrigerate and enjoy cold, straight from the can or poured over ice. Try a lemon slice for an extra citrus finish.</p>" } },
+        "nutrition": {"type": "nutrition", "settings": {"button_label": "Nutrition facts", "title": "Nutrition Facts", "servings": "1 serving per container", "serving_size": "1 Can (355ml/12fl oz)", "calories": "100", "rows": "Total Fat | 0g | 0%\n- Saturated Fat | 0g | 0%\n- Trans Fat | 0g\nCholesterol | 0mg | 0%\nSodium | 0mg | 0%\nTotal Carbohydrate | 27g | 10%\n- Dietary Fiber | 0g | 0%\n- Total Sugars | 25g\n-- Includes 25g Added Sugars | | 51%\nProtein | 0g\n===\nVitamin D | 0mcg | 0%\nCalcium | 0mg | 0%\nIron | 0mg | 0%\nPotassium | 0mg | 0%", "footnote": "* The % Daily Value (DV) tells you how much a nutrient in a serving of food contributes to a daily diet. 2,000 calories a day is used for general nutrition advice.", "note": "Caffeine: 66 mg per can, naturally from green tea."}}
       },
-      "block_order": ["inside", "enjoy"]
+      "block_order": ["inside", "enjoy", "nutrition"]
     },
     "story": {
       "type": "aji-story",

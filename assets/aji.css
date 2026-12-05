@@ -450,3 +450,17 @@ html { scroll-padding-top: calc(var(--aji-header-h) + 10px); }
   .aji .aji-nf .aji-nf__size { font-size: 14px; }
   .aji-nf__row--l2 th { padding-left: 28px; }
 }
+
+/* ---------- Nutrition Facts in the home product section (third picture) ---------- */
+.aji-product__frame--nutrition { padding: 60px 20px 70px; }
+.aji-product__frame--nutrition .aji-nf, .aji-product__frame--nutrition .aji-nf__note { zoom: .8; }
+@media (max-width: 1000px) {
+  .aji-product__frame--nutrition .aji-nf, .aji-product__frame--nutrition .aji-nf__note { zoom: .72; }
+  .aji-photo-options { gap: 8px; }
+  .aji-photo-options button { padding: 9px 12px; }
+  .aji-photo-options .aji-icon { display: none; }
+}
+@media (max-width: 700px) {
+  .aji-product__frame--nutrition { padding: 54px 12px 66px; }
+  .aji-product__frame--nutrition .aji-nf, .aji-product__frame--nutrition .aji-nf__note { zoom: .86; }
+}
