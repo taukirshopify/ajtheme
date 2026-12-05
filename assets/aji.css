@@ -483,6 +483,10 @@ html { scroll-padding-top: calc(var(--aji-header-h) + 10px); }
 .aji .aji-plan__label { display: block; margin: 0 0 6px; font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--aji-ink); }
 .aji-plan__select { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a7b09c; border-radius: var(--aji-radius); background: transparent; color: var(--aji-ink); font: inherit; font-size: 14px; }
 .aji .aji-plan__desc { margin: 10px 0 0; line-height: 1.5; }
+.aji .aji-plan__desc p { margin: 0; }
+.aji-plan__perks { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.aji-plan__perks li { display: flex; align-items: center; gap: 8px; color: var(--aji-ink); }
+.aji-plan__perks .aji-icon { flex: 0 0 auto; width: 15px; height: 15px; stroke-width: 1.8; color: var(--aji-olive); }
 .aji-plan__desc[hidden] { display: none; }
 .aji .aji-plan__policy { display: inline-block; margin-top: 8px; color: var(--aji-ink); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 700px) {

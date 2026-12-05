@@ -84,9 +84,29 @@
               {%- else -%}
                 <p class="aji-plan__label">{{ first_allocation.selling_plan.name | escape }}</p>
               {%- endif -%}
+              {%- comment -%}
+                Plan descriptions can be HTML (Appstle saves its bullet points as a styled <ul>). Show list items
+                as an AJI checklist and anything else as plain text, so the app's markup and inline styles never
+                reach the page.
+              {%- endcomment -%}
               {%- for allocation in allocations -%}
-                {%- if allocation.selling_plan.description != blank -%}
-                  <p class="aji-plan__desc" data-aji-plan-desc="{{ allocation.selling_plan.id }}"{% unless forloop.first %} hidden{% endunless %}>{{ allocation.selling_plan.description | escape }}</p>
+                {%- assign desc = allocation.selling_plan.description -%}
+                {%- if desc != blank -%}
+                  <div class="aji-plan__desc" data-aji-plan-desc="{{ allocation.selling_plan.id }}"{% unless forloop.first %} hidden{% endunless %}>
+                    {%- if desc contains '<li' -%}
+                      {%- assign perks = desc | replace: '</li>', '[[aji-li]]' | strip_html | split: '[[aji-li]]' -%}
+                      <ul class="aji-plan__perks">
+                        {%- for perk in perks -%}
+                          {%- assign perk_text = perk | strip -%}
+                          {%- if perk_text != blank -%}
+                            <li>{%- render 'aji-icon', name: 'check' -%}<span>{{ perk_text | escape_once }}</span></li>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </ul>
+                    {%- else -%}
+                      <p>{{ desc | strip_html | strip | escape_once }}</p>
+                    {%- endif -%}
+                  </div>
                 {%- endif -%}
               {%- endfor -%}
               {%- if shop.subscription_policy != blank -%}
