@@ -124,6 +124,20 @@
       },
       "block_order": ["bevnet"]
     },
+    "signup": {
+      "type": "aji-signup",
+      "settings": {
+        "eyebrow": "Join the AJI list",
+        "heading": "<p>10% off</p><p><em>your first pack.</em></p>",
+        "text": "Be the first to hear about new flavors, local pop-ups and the occasional treat.",
+        "button_label": "Get 10% off",
+        "success_text": "Here’s 10% off your first order. Enter the code at checkout, or tap the button and it’s added for you.",
+        "code": "WELCOME10",
+        "shop_label": "Shop with 10% off",
+        "shop_link": "shopify://products/tea-iced-tea-jasmine-green-tea-honey-12pk-12oz",
+        "anchor": "join"
+      }
+    },
     "faq": {
       "type": "aji-faq",
       "settings": { "eyebrow": "A little tea talk", "heading": "<p>Glad you <em>asked.</em></p>", "intro": "Get to know your next favorite sip.", "anchor": "faq" },
@@ -148,5 +162,5 @@
       }
     }
   },
-  "order": ["hero", "highlights", "ingredients", "product", "story", "press", "faq", "closing"]
+  "order": ["hero", "highlights", "ingredients", "product", "story", "press", "signup", "faq", "closing"]
 }

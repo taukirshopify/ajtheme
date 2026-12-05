@@ -493,3 +493,45 @@ html { scroll-padding-top: calc(var(--aji-header-h) + 10px); }
   .aji-plan__row { gap: 8px; padding: 13px 14px; }
   .aji-plan__details { padding: 0 14px 14px 44px; }
 }
+
+/* ---------- Email signup (snippets/aji-signup-form.liquid, sections/aji-signup.liquid, footer) ---------- */
+.aji-signup-band { display: grid; grid-template-columns: 1fr 1fr; gap: 9%; align-items: center; background: var(--aji-peach); }
+.aji .aji-signup-band h2 { font-size: 52px; margin-bottom: 20px; }
+.aji .aji-signup-band__text { max-width: 420px; font-size: 14.5px; color: var(--aji-muted); }
+.aji-signup { width: 100%; max-width: 480px; }
+.aji-signup__row { display: flex; gap: 10px; }
+.aji-signup__input { flex: 1 1 auto; min-width: 0; min-height: 55px; padding: 0 18px; border: 1px solid #a7b09c; border-radius: var(--aji-radius); background: rgba(255, 255, 255, .6); color: var(--aji-ink); font: inherit; font-size: 14px; box-shadow: none; -webkit-appearance: none; appearance: none; }
+.aji-signup__input::placeholder { color: var(--aji-muted); opacity: 1; }
+.aji-signup__input:focus { border-color: var(--aji-ink); }
+.aji .aji-signup__input:focus-visible { outline: 2px solid var(--aji-ink); outline-offset: 2px; }
+.aji-signup__input[aria-invalid="true"] { border-color: var(--aji-red); }
+.aji-signup__button { flex: 0 0 auto; gap: 20px; }
+.aji .aji-signup__note { margin: 10px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--aji-muted); }
+.aji .aji-signup__error { margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--aji-red); }
+.aji .aji-signup__done-heading { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-family: var(--aji-serif); font-size: 28px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.2; }
+.aji-signup__done-heading .aji-icon { width: 26px; height: 26px; stroke-width: 1.8; color: var(--aji-olive); }
+.aji .aji-signup__done-text { margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: var(--aji-muted); }
+.aji .aji-signup__code { display: inline-flex; align-items: center; gap: 14px; margin: 0 0 18px; padding: 11px 18px; border: 1px dashed var(--aji-ink); border-radius: var(--aji-radius); background: rgba(255, 255, 255, .6); line-height: 1.2; }
+.aji-signup__code-label { font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--aji-muted); }
+.aji-signup__code strong { font-size: 19px; font-weight: 700; letter-spacing: .12em; }
+.aji-signup__done .aji-button { display: flex; width: fit-content; min-width: 230px; }
+.aji-footer__signup { max-width: 410px; margin-top: 34px; }
+.aji .aji-footer__signup .aji-footer__heading { margin: 0 0 10px; }
+.aji .aji-footer__signup-text { margin: 0 0 14px; font-size: 13px; line-height: 1.6; color: var(--aji-muted); }
+.aji-signup--compact .aji-signup__input { min-height: 46px; padding: 0 14px; font-size: 13px; }
+.aji-signup--compact .aji-signup__button { min-height: 46px; padding: 11px 16px; gap: 12px; }
+.aji-signup--compact .aji-signup__button > .aji-icon { width: 19px; height: 19px; }
+.aji .aji-signup--compact .aji-signup__done-heading { font-size: 21px; }
+.aji-signup--compact .aji-signup__code strong { font-size: 16px; }
+.aji-signup--compact .aji-signup__done .aji-button { min-width: 0; min-height: 46px; padding: 12px 18px; gap: 18px; }
+@media (max-width: 1000px) {
+  .aji .aji-signup-band h2 { font-size: 44px; }
+}
+@media (max-width: 700px) {
+  .aji-signup-band { grid-template-columns: 1fr; gap: 26px; }
+  .aji .aji-signup-band h2 { font-size: 40px; margin-bottom: 14px; }
+  .aji-signup-band .aji-signup__row { flex-direction: column; }
+  .aji-signup-band .aji-signup__button { width: 100%; }
+  .aji .aji-signup__done-heading { font-size: 24px; }
+  .aji-footer__signup { max-width: none; margin-top: 28px; }
+}

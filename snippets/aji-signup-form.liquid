@@ -1,0 +1,75 @@
+{%- comment -%}
+  Email signup (Shopify customer form). Saves the visitor as a customer who agreed to email marketing, tagged
+  "newsletter", so Shopify Email can reach them. After posting, the page reloads at this form and shows the
+  thank-you, the welcome code and a button that applies the code (/discount/CODE) on the way to the shop.
+  Used by the AJI footer and the "AJI email signup" section.
+  Pass:
+  - form_id {String}: unique on the page, e.g. 'AjiSignup-' | append: section.id
+  - button_label {String}
+  - code {String}: welcome discount code shown after signing up (optional; create it in Discounts)
+  - success_text {String}: line under "You’re on the list!" (optional)
+  - shop_label {String}, shop_url {String}: button after signing up (optional)
+  - compact {Boolean}: smaller field and button, for the footer
+{%- endcomment -%}
+{%- liquid
+  assign form_class = 'aji-signup'
+  if compact
+    assign form_class = 'aji-signup aji-signup--compact'
+  endif
+  assign submit_label = button_label
+  if submit_label == blank
+    assign submit_label = 'aji.signup.button' | t
+  endif
+-%}
+{%- form 'customer', id: form_id, class: form_class -%}
+  <input type="hidden" name="contact[tags]" value="newsletter">
+  {%- if form.posted_successfully? -%}
+    <div class="aji-signup__done" role="status">
+      <p class="aji-signup__done-heading">{%- render 'aji-icon', name: 'check' -%}{{ 'aji.signup.success_heading' | t }}</p>
+      {%- if success_text != blank -%}
+        <p class="aji-signup__done-text">{{ success_text | escape }}</p>
+      {%- endif -%}
+      {%- if code != blank -%}
+        <p class="aji-signup__code"><span class="aji-signup__code-label">{{ 'aji.signup.code_label' | t }}</span><strong>{{ code | escape }}</strong></p>
+      {%- endif -%}
+      {%- if shop_label != blank -%}
+        {%- liquid
+          assign shop_target = shop_url | default: routes.all_products_collection_url
+          if code != blank
+            assign shop_target = '/discount/' | append: code | append: '?redirect=' | append: shop_target
+          endif
+        -%}
+        <a class="aji-button" href="{{ shop_target | escape }}"><span>{{ shop_label | escape }}</span>{%- render 'aji-icon', name: 'bag' -%}</a>
+      {%- endif -%}
+    </div>
+  {%- else -%}
+    <div class="aji-signup__row">
+      <label class="visually-hidden" for="{{ form_id }}-email">{{ 'aji.signup.email_label' | t }}</label>
+      <input
+        class="aji-signup__input"
+        id="{{ form_id }}-email"
+        type="email"
+        name="contact[email]"
+        value="{{ form.email }}"
+        placeholder="{{ 'aji.signup.placeholder' | t }}"
+        autocomplete="email"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        required
+        aria-required="true"
+        {% if form.errors %}aria-invalid="true" aria-describedby="{{ form_id }}-error"{% endif %}
+      >
+      <button type="submit" class="aji-button aji-signup__button" name="commit">
+        <span>{{ submit_label | escape }}</span>
+        {%- render 'aji-icon', name: 'mail' -%}
+      </button>
+    </div>
+    {%- if form.errors -%}
+      <p class="aji-signup__error" id="{{ form_id }}-error" role="alert">
+        {{- form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email -}}
+      </p>
+    {%- endif -%}
+    <p class="aji-signup__note">{{ 'aji.signup.note' | t }}</p>
+  {%- endif -%}
+{%- endform -%}

@@ -11,6 +11,25 @@
       {%- if section.settings.tagline != blank -%}
         <p class="aji-footer__tagline">{{ section.settings.tagline | escape }}</p>
       {%- endif -%}
+      {%- if section.settings.show_signup -%}
+        <div class="aji-footer__signup">
+          {%- if section.settings.signup_heading != blank -%}
+            <p class="aji-footer__heading">{{ section.settings.signup_heading | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.signup_text != blank -%}
+            <p class="aji-footer__signup-text">{{ section.settings.signup_text | escape }}</p>
+          {%- endif -%}
+          {%- render 'aji-signup-form',
+            form_id: 'AjiFooterSignup',
+            compact: true,
+            button_label: section.settings.signup_button,
+            code: section.settings.signup_code,
+            success_text: section.settings.signup_success_text,
+            shop_label: section.settings.signup_shop_label,
+            shop_url: section.settings.signup_shop_link
+          -%}
+        </div>
+      {%- endif -%}
     </div>
 
     {%- for block in section.blocks -%}
@@ -80,7 +99,16 @@
     { "type": "text", "id": "tagline", "label": "Tagline", "default": "Real tea. Real honey. A little sip of home." },
     { "type": "text", "id": "copyright", "label": "Copyright line", "info": "Shown after the year and store name.", "default": "Sip something good." },
     { "type": "checkbox", "id": "show_policies", "label": "Show store policy links", "info": "Lists the policies set in Settings > Policies.", "default": true },
-    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": false }
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": false },
+    { "type": "header", "content": "Email signup" },
+    { "type": "checkbox", "id": "show_signup", "label": "Show email signup", "info": "Signups are saved in Customers as email subscribers (tagged newsletter).", "default": true },
+    { "type": "text", "id": "signup_heading", "label": "Heading", "default": "Get 10% off your first pack" },
+    { "type": "text", "id": "signup_text", "label": "Text", "default": "Join the AJI list for new flavors, local pop-ups and the occasional treat." },
+    { "type": "text", "id": "signup_button", "label": "Button label", "default": "Join" },
+    { "type": "text", "id": "signup_success_text", "label": "Thank-you text", "default": "Here’s 10% off your first order:" },
+    { "type": "text", "id": "signup_code", "label": "Welcome code", "info": "A discount code from Shopify admin > Discounts. Leave empty to show only the thank-you.", "default": "WELCOME10" },
+    { "type": "text", "id": "signup_shop_label", "label": "Shop button label", "default": "Shop with 10% off" },
+    { "type": "url", "id": "signup_shop_link", "label": "Shop button link", "info": "The welcome code is added on the way. Leave empty for all products." }
   ],
   "blocks": [
     {

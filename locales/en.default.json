@@ -464,6 +464,14 @@
       "save": "Save {{ amount }}",
       "frequency": "Delivery frequency",
       "policy": "Subscription policy"
+    },
+    "signup": {
+      "email_label": "Email",
+      "placeholder": "Your email address",
+      "button": "Sign up",
+      "note": "No spam. Unsubscribe anytime.",
+      "success_heading": "You’re on the list!",
+      "code_label": "Your code"
     }
   }
 }
