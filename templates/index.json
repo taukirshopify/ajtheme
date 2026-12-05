@@ -105,25 +105,6 @@
         "anchor": "story"
       }
     },
-    "press": {
-      "type": "aji-press",
-      "settings": { "eyebrow": "The AJI journey", "heading": "<p>A small brand.</p><p><em>A story worth sharing.</em></p>", "anchor": "" },
-      "blocks": {
-        "bevnet": {
-          "type": "article",
-          "settings": {
-            "publication": "BevNET",
-            "publication_suffix": ".com",
-            "title": "Aji Tea Now Available in D.C.",
-            "text": "AJI’s Indonesian roots, Maryland beginnings, and journey through the Union Kitchen Accelerator.",
-            "link_label": "Read the story",
-            "link": "https://www.bevnet.com/news/2022/aji-tea-now-available-in-d-c/",
-            "note": "Press release published by BevNET · December 2022"
-          }
-        }
-      },
-      "block_order": ["bevnet"]
-    },
     "signup": {
       "type": "aji-signup",
       "settings": {
@@ -162,5 +143,5 @@
       }
     }
   },
-  "order": ["hero", "highlights", "ingredients", "product", "story", "press", "signup", "faq", "closing"]
+  "order": ["hero", "highlights", "ingredients", "product", "story", "signup", "faq", "closing"]
 }
