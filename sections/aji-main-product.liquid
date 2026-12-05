@@ -199,9 +199,14 @@
     {% if seo_media -%}
       "image": [
         {{ seo_media | image_url: width: seo_media.preview_image.width | prepend: "https:" | json }}
+        {%- for media in product.media -%}
+          {%- if media.media_type == 'image' and media.id != seo_media.id -%}
+            , {{ media | image_url: width: media.preview_image.width | prepend: "https:" | json }}
+          {%- endif -%}
+        {%- endfor %}
       ],
     {%- endif %}
-    "description": {{ product.description | strip_html | json }},
+    "description": {{ product.description | strip_html | replace: '&amp;', '&' | replace: '&nbsp;', ' ' | replace: '&#39;', "'" | replace: '&quot;', '"' | strip | json }},
     {% if variant.sku != blank -%}
       "sku": {{ variant.sku | json }},
     {%- endif %}
@@ -226,11 +231,23 @@
             "gtin14": {{ offer_variant.barcode }},
           {%- endif -%}
           "availability" : "http://schema.org/{% if offer_variant.available %}InStock{% else %}OutOfStock{% endif %}",
+          "itemCondition" : "http://schema.org/NewCondition",
+          "seller" : { "@type": "Organization", "name": {{ shop.name | json }} },
           "price" : {{ offer_variant.price | divided_by: 100.00 | json }},
           "priceCurrency" : {{ cart.currency.iso_code | json }},
           "url" : {{ request.origin | append: offer_variant.url | json }}
         }{% unless forloop.last %},{% endunless %}
       {%- endfor -%}
+    ]
+  }
+</script>
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": {{ shop.name | json }}, "item": {{ request.origin | append: routes.root_url | json }} },
+      { "@type": "ListItem", "position": 2, "name": {{ product.title | json }}, "item": {{ request.origin | append: product.url | json }} }
     ]
   }
 </script>

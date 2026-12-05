@@ -6,6 +6,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="{{ settings.colors_background_1 }}">
     <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.google_site_verification != blank -%}
+      {%- assign google_code = settings.google_site_verification | split: 'content="' | last | split: '"' | first | strip -%}
+      <meta name="google-site-verification" content="{{ google_code | escape }}">
+    {%- endif %}
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
 
     {%- if settings.favicon != blank -%}

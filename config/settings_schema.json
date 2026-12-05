@@ -1190,5 +1190,20 @@
         "info": "t:settings_schema.cart.settings.cart_drawer.collection.info"
       }
     ]
+  },
+  {
+    "name": "SEO",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Titles and descriptions for Google are set on each product, collection and page (Search engine listing), and for the home page in Online Store > Preferences."
+      },
+      {
+        "type": "text",
+        "id": "google_site_verification",
+        "label": "Google Search Console verification",
+        "info": "Paste the HTML tag (or only its code) from Google Search Console: Add property > URL prefix > HTML tag."
+      }
+    ]
   }
 ]

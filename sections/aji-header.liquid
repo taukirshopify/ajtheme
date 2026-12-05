@@ -62,6 +62,17 @@
   {%- endif -%}
 </div>
 
+{%- liquid
+  # Search engines: the brand's social profiles (Theme settings > Social media), only the ones filled in
+  assign social_links = ''
+  assign social_keys = 'social_instagram_link,social_facebook_link,social_tiktok_link,social_youtube_link,social_twitter_link,social_pinterest_link,social_tumblr_link,social_snapchat_link,social_vimeo_link' | split: ','
+  for key in social_keys
+    if settings[key] != blank
+      assign social_links = social_links | append: settings[key] | append: '|'
+    endif
+  endfor
+  assign same_as = social_links | split: '|'
+-%}
 <script type="application/ld+json">
   {
     "@context": "http://schema.org",
@@ -70,18 +81,10 @@
     {% if logo %}
       "logo": {{ logo | image_url: width: logo.width | prepend: "https:" | json }},
     {% endif %}
-    "sameAs": [
-      {{ settings.social_twitter_link | json }},
-      {{ settings.social_facebook_link | json }},
-      {{ settings.social_pinterest_link | json }},
-      {{ settings.social_instagram_link | json }},
-      {{ settings.social_tiktok_link | json }},
-      {{ settings.social_tumblr_link | json }},
-      {{ settings.social_snapchat_link | json }},
-      {{ settings.social_youtube_link | json }},
-      {{ settings.social_vimeo_link | json }}
-    ],
-    "url": {{ request.origin | append: page.url | json }}
+    {%- if same_as.size > 0 %}
+      "sameAs": {{ same_as | json }},
+    {%- endif %}
+    "url": {{ request.origin | json }}
   }
 </script>
 {%- if request.page_type == 'index' -%}
