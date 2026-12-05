@@ -1,0 +1,48 @@
+/* AJI Tea: brand layer for pages built from the original theme sections (cart, collections, search, pages,
+   contact, account, blog, 404, product recommendations, cart notification). Loaded on every page, before
+   aji.css so the aji-* sections keep their own rules. Colors and fonts come from Theme settings. */
+body { letter-spacing: 0; color: rgba(var(--color-foreground), .82); }
+.h0, .h1, .h2, .h3, h1, h2, h3 { font-weight: 500; letter-spacing: -0.03em; line-height: 1.12; color: rgb(var(--color-foreground)); }
+.h3, h3 { letter-spacing: -0.015em; }
+.h4, .h5, h4, h5 { font-family: var(--font-body-family); font-weight: 600; letter-spacing: 0; }
+.main-page-title, .collection-hero__title, .title--primary, .template-search__header h1 { margin-bottom: 3.2rem; }
+.rte { line-height: 1.75; }
+.rte a { color: rgb(var(--color-base-accent-1)); text-underline-offset: .3rem; }
+.rte h3, .rte h4, .rte h5 { font-family: var(--font-body-family); font-size: 1.9rem; font-weight: 500; letter-spacing: 0; line-height: 1.55; }
+
+/* Line content up with the AJI header and footer (7% side margins) */
+@media screen and (min-width: 750px) {
+  .page-width:not(.page-width--narrow) { max-width: none; padding-left: 7%; padding-right: 7%; }
+}
+.caption-with-letter-spacing { font-weight: 600; letter-spacing: .14em; }
+
+/* Buttons, links and form fields */
+.button, .shopify-challenge__button, .customer button, .shopify-payment-button__button--unbranded {
+  font-family: var(--font-body-family); font-size: 1.4rem; font-weight: 600; letter-spacing: 0;
+}
+.button, .shopify-challenge__button, .customer button { min-height: 5.2rem; }
+.link, .customer a, .underlined-link { text-underline-offset: .3rem; }
+.field__input, .select__select, .customer .field input, .customer select, .field__label, .customer .field label,
+.facets__summary, .facet-filters__label, .facet-filters__field .select__select, .product-count__text { letter-spacing: 0; }
+
+/* Product cards (collections, search, recommendations) */
+.card-wrapper .card__inner { background-color: #e5e7d6; border-radius: 4px; overflow: hidden; }
+.card-wrapper .card__inner .media { background: transparent; }
+.card-wrapper .card__inner .media img { mix-blend-mode: multiply; }
+.card__heading, .card__heading a { font-family: var(--font-body-family); font-size: 1.5rem; font-weight: 600; letter-spacing: 0; line-height: 1.4; }
+.card__content .card__information { padding-top: 1.4rem; }
+.price, .price-item { font-family: var(--font-body-family); letter-spacing: 0; }
+.price-item--regular, .price-item--sale { font-weight: 500; }
+.title-wrapper-with-link .title, .product-recommendations .title, .collection .title { font-size: calc(var(--font-heading-scale) * 3.4rem); }
+
+/* Cart page and cart notification */
+.cart-items thead th { font-size: 1.05rem; font-weight: 600; letter-spacing: .14em; }
+.cart-item__name { font-family: var(--font-body-family); font-weight: 600; letter-spacing: 0; text-decoration: none; }
+.cart-item__name:hover { text-decoration: underline; text-underline-offset: .3rem; }
+.totals__subtotal, .totals__subtotal-value { font-family: var(--font-body-family); font-weight: 600; letter-spacing: 0; }
+.tax-note, .product-option { letter-spacing: 0; }
+.cart-notification-product__name { font-family: var(--font-body-family); font-weight: 600; letter-spacing: 0; }
+.cart-notification__heading { letter-spacing: 0; }
+
+/* Contact page intro line (the section has its own inline 36px rule, hence the longer selector) */
+.page-width .customefont { margin: 0 0 3.2rem; font-family: var(--font-body-family); font-size: 1.8rem; font-weight: 400; line-height: 1.6; letter-spacing: 0; color: rgba(var(--color-foreground), .82); }

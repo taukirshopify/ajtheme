@@ -1,0 +1,63 @@
+{%- comment -%}
+  Nutrition Facts panel for the product page gallery. Pass the section's "nutrition" block as `block`.
+  Nutrients: one per line, "name | amount | % Daily Value". A leading - or -- indents the row;
+  a line with only === starts the vitamins and minerals, after the thick bar.
+{%- endcomment -%}
+{%- liquid
+  assign s = block.settings
+  assign lines = s.rows | newline_to_br | split: '<br />'
+-%}
+<div class="aji-nf">
+  <h2 class="aji-nf__title">{{ s.title | escape }}</h2>
+  {%- if s.servings != blank -%}
+    <p class="aji-nf__servings">{{ s.servings | escape }}</p>
+  {%- endif -%}
+  <p class="aji-nf__size"><span>{{ 'aji.nutrition.serving_size' | t }}</span><span>{{ s.serving_size | escape }}</span></p>
+  <div class="aji-nf__cal">
+    <p><span class="aji-nf__small">{{ 'aji.nutrition.amount_per_serving' | t }}</span><span class="aji-nf__cal-label">{{ 'aji.nutrition.calories' | t }}</span></p>
+    <p class="aji-nf__cal-value">{{ s.calories | escape }}</p>
+  </div>
+  <table class="aji-nf__table">
+    <thead>
+      <tr><th colspan="2" scope="col">{{ 'aji.nutrition.daily_value' | t }}</th></tr>
+    </thead>
+    <tbody>
+      {%- for raw in lines -%}
+        {%- assign line = raw | strip -%}
+        {%- if line == blank -%}{%- continue -%}{%- endif -%}
+        {%- if line == '===' -%}
+          </tbody><tbody class="aji-nf__micro">
+          {%- continue -%}
+        {%- endif -%}
+        {%- liquid
+          assign level = 0
+          assign first = line | slice: 0
+          assign start = line | slice: 0, 2
+          if start == '--'
+            assign level = 2
+          elsif first == '-'
+            assign level = 1
+          endif
+          assign line = line | slice: level, 500 | strip
+          assign parts = line | split: '|'
+          assign name = parts[0] | strip | escape
+          assign amount = parts[1] | strip | escape
+          assign dv = parts[2] | strip | escape
+          if name contains 'Trans '
+            assign name = name | replace_first: 'Trans ', '<em>Trans</em> '
+          endif
+        -%}
+        <tr class="aji-nf__row aji-nf__row--l{{ level }}">
+          <th scope="row"><span class="aji-nf__name">{{ name }}</span>{% if amount != blank %} {{ amount }}{% endif %}</th>
+          <td>{{ dv }}</td>
+        </tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+  {%- if s.footnote != blank -%}
+    <p class="aji-nf__foot">{{ s.footnote | escape }}</p>
+  {%- endif -%}
+</div>
+{%- if s.note != blank -%}
+  <p class="aji-nf__note">{{ s.note | escape }}</p>
+{%- endif -%}

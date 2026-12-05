@@ -195,9 +195,7 @@
     {% endstyle %}
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
-    {{ 'slick.css' | asset_url | stylesheet_tag }}
-    {{ 'bootstrap.min.css' | asset_url | stylesheet_tag }}
-    {{ 'style.css' | asset_url | stylesheet_tag }}
+    {{ 'aji-pages.css' | asset_url | stylesheet_tag }}
     {{ 'aji.css' | asset_url | stylesheet_tag }}
     {%- render 'aji-head' -%}
 
@@ -274,9 +272,6 @@
     {%- if settings.predictive_search_enabled -%}
       <script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
-    <script src="{{ 'jquery-3.2.1.slim.min.js' | asset_url }}" defer="defer"></script>
-    <script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>
-    <script src="{{ 'custom.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'aji.js' | asset_url }}" defer="defer"></script>
   </body>
 </html>

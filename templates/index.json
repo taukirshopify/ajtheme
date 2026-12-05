@@ -84,7 +84,7 @@
         "anchor": "tea"
       },
       "blocks": {
-        "inside": { "type": "accordion", "settings": { "title": "What’s inside?", "content": "<p>Filtered water, jasmine green tea, honey, lemon juice. Naturally contains caffeine from green tea. Honey is the only sweetener; this is not a sugar-free drink.</p>" } },
+        "inside": { "type": "accordion", "settings": { "title": "What’s inside?", "content": "<p>Filtered water, jasmine green tea, honey, lemon juice. Naturally contains caffeine from green tea (66 mg per can). Honey is the only sweetener; this is not a sugar-free drink.</p>" } },
         "enjoy": { "type": "accordion", "settings": { "title": "How to enjoy", "content": "<p>Store in a cool, dry place. Refrigerate and enjoy cold, straight from the can or poured over ice. Try a lemon slice for an extra citrus finish.</p>" } }
       },
       "block_order": ["inside", "enjoy"]
@@ -127,7 +127,7 @@
       "settings": { "eyebrow": "A little tea talk", "heading": "<p>Glad you <em>asked.</em></p>", "intro": "Get to know your next favorite sip.", "anchor": "faq" },
       "blocks": {
         "taste": { "type": "question", "settings": { "question": "What does AJI Tea taste like?", "answer": "<p>Light and floral, with smooth honey sweetness and a bright lemon finish. Jasmine-scented green tea gives AJI its distinctive aroma.</p>" } },
-        "caffeine": { "type": "question", "settings": { "question": "Does it contain caffeine?", "answer": "<p>Yes. AJI contains caffeine naturally present in green tea.</p>" } },
+        "caffeine": { "type": "question", "settings": { "question": "Does it contain caffeine?", "answer": "<p>Yes. Each 12 fl oz can has 66 mg of caffeine, naturally present in green tea.</p>" } },
         "sweetened": { "type": "question", "settings": { "question": "Is it sweetened?", "answer": "<p>Yes—with real honey. AJI contains no high fructose corn syrup or artificial sweeteners. See the official nutrition label above for nutritional information.</p>" } },
         "case": { "type": "question", "settings": { "question": "What comes in a case?", "answer": "<p>Each case includes twelve 12 fl oz (355 ml) cans of Jasmine Green Tea &amp; Honey.</p>" } },
         "stockist": { "type": "question", "settings": { "question": "Can I stock AJI at my business?", "answer": "<p>We’d love to hear from you. <a href=\"/pages/reseller\" title=\"Reseller\">Visit our reseller page</a> to ask about bringing AJI to your shelves.</p>" } }

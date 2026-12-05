@@ -371,3 +371,82 @@ html { scroll-padding-top: calc(var(--aji-header-h) + 10px); }
 .aji-product__frame[hidden] { display: none; }
 .aji-button.loading { opacity: 1; cursor: progress; }
 .aji-placeholder { width: 100%; height: 100%; background: var(--aji-stone); fill: rgba(36, 60, 44, .25); }
+
+/* ---------- Product page (aji-main-product) ---------- */
+.aji-pdp { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 7%; align-items: start; background: var(--aji-cream); }
+.aji-pdp.aji-pad { padding-top: 56px; }
+.aji-pdp__gallery { position: sticky; top: calc(var(--aji-header-h) + 24px); }
+.aji-pdp__stage { display: flex; align-items: center; justify-content: center; min-height: 580px; border-radius: 5px; background: var(--aji-stone); overflow: hidden; }
+.aji-pdp__frame { width: 100%; }
+.aji-pdp__frame[hidden] { display: none; }
+.aji-pdp__img { width: 100%; height: 580px; padding: 36px; object-fit: contain; mix-blend-mode: multiply; }
+.aji-pdp__thumbs { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.aji-pdp__thumb { width: 84px; height: 84px; padding: 6px; border: 1px solid var(--aji-line); border-radius: var(--aji-radius); background: var(--aji-stone); transition: border-color .2s, box-shadow .2s; }
+.aji-pdp__thumb img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.aji-pdp__thumb[aria-pressed="true"] { border-color: var(--aji-ink); box-shadow: 0 0 0 1px var(--aji-ink); }
+.aji .aji-pdp__title { font-family: var(--aji-serif); font-weight: 500; font-size: clamp(34px, 3.1vw, 48px); letter-spacing: -0.04em; line-height: 1.1; margin: 0 0 18px; text-wrap: balance; }
+.aji-pdp .aji-product__desc { margin-bottom: 4px; }
+.aji-variant { margin-top: 24px; }
+.aji-variant label { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 600; }
+.aji-variant__select { width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid #a7b09c; border-radius: var(--aji-radius); background: transparent; color: var(--aji-ink); font: inherit; font-size: 14px; }
+.aji-pdp .shopify-payment-button { margin-top: 12px; }
+.aji-pdp .shopify-payment-button__button { min-height: 55px; border-radius: var(--aji-radius); overflow: hidden; }
+.aji-pdp .shopify-payment-button__button--unbranded { background: var(--aji-ink); color: var(--aji-cream); font-family: var(--aji-sans); font-size: 13px; font-weight: 600; letter-spacing: 0; }
+.aji-pdp .shopify-payment-button__button--unbranded:hover:not([disabled]) { background: #1b2f22; }
+.aji-pdp .shopify-payment-button__more-options { margin-top: 10px; font-family: var(--aji-sans); font-size: 12px; letter-spacing: 0; color: var(--aji-muted); text-decoration: underline; text-underline-offset: 3px; }
+.aji-pdp .aji-shop-note { margin-bottom: 26px; }
+.aji-rte { font-size: 13.5px; line-height: 1.75; color: var(--aji-muted); }
+.aji .aji-rte h2, .aji .aji-rte h3, .aji .aji-rte h4 { margin: 22px 0 8px; font-family: var(--aji-sans); font-size: 14.5px; font-weight: 600; letter-spacing: 0; line-height: 1.4; color: var(--aji-ink); }
+.aji .aji-rte > :first-child { margin-top: 0; }
+.aji .aji-rte p { margin: 0 0 .9em; font-size: inherit; line-height: inherit; }
+.aji-rte ul, .aji-rte ol { margin: 0 0 1em; padding-left: 18px; }
+.aji-rte li { margin: 4px 0; }
+.aji-rte strong { font-weight: 600; color: var(--aji-ink); }
+.aji-rte a { text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 1000px) {
+  .aji-pdp { gap: 5%; }
+  .aji-pdp__stage { min-height: 480px; }
+  .aji-pdp__img { height: 480px; padding: 28px; }
+}
+@media (max-width: 700px) {
+  .aji-pdp { grid-template-columns: 1fr; gap: 30px; }
+  .aji-pdp.aji-pad { padding-top: 28px; }
+  .aji-pdp__gallery { position: static; }
+  .aji-pdp__stage { min-height: 380px; }
+  .aji-pdp__img { height: 380px; padding: 20px; }
+  .aji-pdp__thumb { width: 64px; height: 64px; }
+  .aji .aji-pdp__title { font-size: 34px; }
+}
+
+/* ---------- Nutrition Facts panel (snippets/aji-nutrition.liquid) ---------- */
+.aji-pdp__frame--nutrition { padding: 28px 24px; }
+.aji-nf { width: min(100%, 340px); margin: 0 auto; padding: 5px 8px 8px; border: 1.5px solid var(--aji-ink); background: #fffdf6; color: var(--aji-ink); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.25; box-shadow: 0 22px 44px -28px rgba(36, 60, 44, .55); }
+.aji .aji-nf p { margin: 0; line-height: 1.25; }
+.aji .aji-nf .aji-nf__title { margin: 0; font-family: inherit; font-size: 36px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.05; white-space: nowrap; }
+.aji .aji-nf .aji-nf__servings { margin-top: 2px; font-size: 15px; }
+.aji .aji-nf .aji-nf__size { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 3px; border-bottom: 10px solid var(--aji-ink); font-size: 15px; font-weight: 700; }
+.aji-nf__cal { display: flex; align-items: flex-end; justify-content: space-between; padding: 3px 0 2px; border-bottom: 5px solid var(--aji-ink); }
+.aji-nf__small { display: block; font-size: 12.5px; font-weight: 700; }
+.aji-nf__cal-label { display: block; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+.aji .aji-nf .aji-nf__cal-value { font-size: 42px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+.aji-nf__table { width: 100%; border-collapse: collapse; }
+.aji-nf__table th, .aji-nf__table td { padding: 2px 0; border-top: 1px solid var(--aji-ink); font-weight: 400; text-align: left; vertical-align: baseline; }
+.aji-nf__table td { padding-left: 10px; text-align: right; font-weight: 700; white-space: nowrap; }
+.aji-nf__table thead th { border-top: 0; font-size: 12.5px; font-weight: 700; text-align: right; }
+.aji-nf__row--l0 .aji-nf__name { font-weight: 700; }
+.aji-nf__row--l1 th { padding-left: 16px; }
+.aji-nf__row--l2 th { padding-left: 32px; }
+.aji-nf__micro .aji-nf__name, .aji-nf__micro td { font-weight: 400; }
+.aji-nf__micro tr:first-child > * { border-top-width: 10px; }
+.aji-nf__name em { font-style: italic; font-weight: inherit; }
+.aji .aji-nf .aji-nf__foot { padding-top: 5px; border-top: 5px solid var(--aji-ink); font-size: 10.5px; line-height: 1.35; }
+.aji .aji-nf__note { width: min(100%, 340px); margin: 16px auto 0; font-size: 12.5px; line-height: 1.5; color: var(--aji-muted); text-align: center; }
+.aji-pdp__thumb--nutrition { display: flex; align-items: center; justify-content: center; background: #fffdf6; }
+.aji-pdp__thumb--nutrition span { padding: 2px 3px 3px; border: 1px solid var(--aji-ink); border-bottom-width: 4px; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; text-align: left; color: var(--aji-ink); }
+@media (max-width: 700px) {
+  .aji-pdp__frame--nutrition { padding: 22px 12px; }
+  .aji-nf { font-size: 13px; }
+  .aji .aji-nf .aji-nf__title { font-size: 31px; }
+  .aji .aji-nf .aji-nf__size { font-size: 14px; }
+  .aji-nf__row--l2 th { padding-left: 28px; }
+}

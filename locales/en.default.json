@@ -450,6 +450,13 @@
     "product_highlights": "Product highlights",
     "footer": "Footer",
     "policies": "Store policies",
-    "payment_methods": "Payment methods"
+    "payment_methods": "Payment methods",
+    "show_image": "Show image {{ number }} of {{ total }}",
+    "nutrition": {
+      "serving_size": "Serving size",
+      "amount_per_serving": "Amount per serving",
+      "calories": "Calories",
+      "daily_value": "% Daily Value*"
+    }
   }
 }

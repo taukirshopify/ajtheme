@@ -1,0 +1,276 @@
+{{ 'component-rte.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign form_id = 'product-form-' | append: section.id
+  assign images = product.media | where: 'media_type', 'image'
+  assign first_media = variant.featured_media | default: product.featured_media
+  if first_media == blank or first_media.media_type != 'image'
+    assign first_media = images.first
+  endif
+  assign max_qty = section.settings.max_quantity
+  if variant.inventory_management == 'shopify' and variant.inventory_policy == 'deny' and variant.inventory_quantity > 0
+    assign max_qty = max_qty | at_most: variant.inventory_quantity
+  endif
+  if section.settings.button_label != blank
+    assign add_label = section.settings.button_label | escape
+  else
+    assign add_label = 'products.product.add_to_cart' | t
+  endif
+  assign sold_out_label = 'products.product.sold_out' | t
+  assign nutrition = section.blocks | where: 'type', 'nutrition' | first
+  assign thumb_total = images.size
+  if nutrition
+    assign thumb_total = thumb_total | plus: 1
+  endif
+-%}
+<div class="aji aji-pdp aji-pad">
+  <div class="aji-pdp__gallery" data-aji-media>
+    <div class="aji-pdp__stage">
+      {%- for media in images -%}
+        {%- liquid
+          assign loading = 'lazy'
+          if media.id == first_media.id
+            assign loading = 'eager'
+          endif
+          assign alt = media.alt | default: product.title
+        -%}
+        <div class="aji-pdp__frame" data-aji-photo-target="{{ media.id }}"{% unless media.id == first_media.id %} hidden{% endunless %}>
+          {{ media | image_url: width: 1600 | image_tag: widths: '500, 700, 900, 1100, 1300, 1600', sizes: '(min-width: 701px) 46vw, 86vw', loading: loading, class: 'aji-pdp__img', alt: alt }}
+        </div>
+      {%- else -%}
+        {%- unless nutrition -%}
+          <div class="aji-pdp__frame">{{ 'product-1' | placeholder_svg_tag: 'aji-pdp__img aji-placeholder' }}</div>
+        {%- endunless -%}
+      {%- endfor -%}
+      {%- if nutrition -%}
+        <div class="aji-pdp__frame aji-pdp__frame--nutrition" data-aji-photo-target="nutrition"{% if images.size > 0 %} hidden{% endif %} {{ nutrition.shopify_attributes }}>
+          {%- render 'aji-nutrition', block: nutrition -%}
+        </div>
+      {%- endif -%}
+    </div>
+    {%- if thumb_total > 1 -%}
+      <div class="aji-pdp__thumbs" role="group" aria-label="{{ 'aji.product_images' | t }}">
+        {%- for media in images -%}
+          <button type="button" class="aji-pdp__thumb" data-aji-photo="{{ media.id }}" aria-pressed="{% if media.id == first_media.id %}true{% else %}false{% endif %}" aria-label="{{ 'aji.show_image' | t: number: forloop.index, total: thumb_total }}">
+            {{ media | image_url: width: 200 | image_tag: widths: '100, 200', sizes: '84px', loading: 'lazy', alt: '' }}
+          </button>
+        {%- endfor -%}
+        {%- if nutrition -%}
+          <button type="button" class="aji-pdp__thumb aji-pdp__thumb--nutrition" data-aji-photo="nutrition" aria-pressed="{% if images.size == 0 %}true{% else %}false{% endif %}" aria-label="{{ nutrition.settings.title | escape }}">
+            <span aria-hidden="true">{{ nutrition.settings.title | escape }}</span>
+          </button>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="aji-pdp__copy">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="aji-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    <h1 class="aji-pdp__title">{{ product.title | escape }}</h1>
+    {%- if section.settings.flavor != blank -%}
+      <p class="aji-flavor">{{ section.settings.flavor | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.intro != blank -%}
+      <div class="aji-product__desc">{{ section.settings.intro }}</div>
+    {%- endif -%}
+
+    <product-form class="aji-product__form">
+      {%- form 'product', product, id: form_id, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+        {%- if product.has_only_default_variant -%}
+          <input type="hidden" name="id" value="{{ variant.id }}">
+        {%- else -%}
+          <div class="aji-variant">
+            <label for="Variant-{{ section.id }}">{{ product.options | join: ' / ' | escape }}</label>
+            <select id="Variant-{{ section.id }}" name="id" class="aji-variant__select" data-aji-variant>
+              {%- for option_variant in product.variants -%}
+                <option
+                  value="{{ option_variant.id }}"
+                  data-price="{{ option_variant.price | money | escape }}"
+                  data-compare="{% if option_variant.compare_at_price > option_variant.price %}{{ option_variant.compare_at_price | money | escape }}{% endif %}"
+                  data-available="{{ option_variant.available }}"
+                  {% if option_variant.id == variant.id %}selected{% endif %}
+                >
+                  {{- option_variant.title | escape -}}
+                  {%- unless option_variant.available %} ({{ sold_out_label }}){% endunless -%}
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+        {%- endif -%}
+
+        <div class="aji-pack">
+          <div>
+            {%- liquid
+              assign pack_title = section.settings.pack_title
+              if pack_title == blank and product.has_only_default_variant == false
+                assign pack_title = variant.title
+              endif
+            -%}
+            {%- if pack_title != blank -%}
+              <span class="aji-pack__title">{{ pack_title | escape }}</span>
+            {%- endif -%}
+            {%- if section.settings.pack_detail != blank -%}
+              <span class="aji-pack__detail">{{ section.settings.pack_detail | escape }}</span>
+            {%- endif -%}
+          </div>
+          <span class="aji-price" data-aji-price>
+            {%- if variant.compare_at_price > variant.price -%}
+              <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+              <s>{{ variant.compare_at_price | money }}</s>
+              <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+            {%- endif -%}
+            {{- variant.price | money -}}
+          </span>
+        </div>
+        {%- if section.settings.show_installments -%}
+          <div class="aji-installments">{{ form | payment_terms }}</div>
+        {%- endif -%}
+
+        <div class="aji-purchase">
+          <div class="aji-qty">
+            <button type="button" class="aji-qty__btn" data-aji-qty="-1" aria-label="{{ 'products.product.quantity.decrease' | t: product: product.title | escape }}">{%- render 'aji-icon', name: 'minus' -%}</button>
+            <label class="visually-hidden" for="Quantity-{{ section.id }}">{{ 'products.product.quantity.input_label' | t: product: product.title | escape }}</label>
+            <input class="aji-qty__input" id="Quantity-{{ section.id }}" type="number" name="quantity" value="1" min="1" max="{{ max_qty }}" step="1" inputmode="numeric">
+            <button type="button" class="aji-qty__btn" data-aji-qty="1" aria-label="{{ 'products.product.quantity.increase' | t: product: product.title | escape }}">{%- render 'aji-icon', name: 'plus' -%}</button>
+          </div>
+          <button type="submit" name="add" class="aji-button" data-label-add="{{ add_label }}" data-label-sold-out="{{ sold_out_label | escape }}"{% unless variant.available %} disabled{% endunless %}>
+            <span>{% if variant.available %}{{ add_label }}{% else %}{{ sold_out_label }}{% endif %}</span>
+            {%- render 'aji-icon', name: 'bag' -%}
+            <div class="aji-spinner loading-overlay__spinner hidden">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 66 66"><circle fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" cx="33" cy="33" r="28" stroke-dasharray="120 60"></circle></svg>
+            </div>
+          </button>
+        </div>
+        <div class="product-form__error-message-wrapper aji-form-error" role="alert" hidden>
+          <span class="product-form__error-message"></span>
+        </div>
+        {%- if section.settings.show_dynamic_checkout -%}
+          {{ form | payment_button }}
+        {%- endif -%}
+      {%- endform -%}
+    </product-form>
+
+    {%- if section.settings.note != blank -%}
+      <p class="aji-shop-note">{{ section.settings.note | escape }}</p>
+    {%- endif -%}
+
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when '@app' -%}
+          {% render block %}
+        {%- when 'description' -%}
+          {%- if product.description != blank -%}
+            <details class="aji-accordion"{% if block.settings.open %} open{% endif %} {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.title | escape }}{%- render 'aji-accordion-mark' -%}</summary>
+              <div class="aji-accordion__body aji-rte rte">{{ product.description }}</div>
+            </details>
+          {%- endif -%}
+        {%- when 'nutrition' -%}
+          {%- comment -%} Shown in the gallery. {%- endcomment -%}
+        {%- when 'accordion' -%}
+          <details class="aji-accordion"{% if block.settings.open %} open{% endif %} {{ block.shopify_attributes }}>
+            <summary>{{ block.settings.title | escape }}{%- render 'aji-accordion-mark' -%}</summary>
+            <div class="aji-accordion__body aji-rte">{{ block.settings.content }}</div>
+          </details>
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{%- liquid
+  if variant.featured_media
+    assign seo_media = variant.featured_media
+  else
+    assign seo_media = product.featured_media
+  endif
+-%}
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org/",
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    "url": {{ request.origin | append: product.url | json }},
+    {% if seo_media -%}
+      "image": [
+        {{ seo_media | image_url: width: seo_media.preview_image.width | prepend: "https:" | json }}
+      ],
+    {%- endif %}
+    "description": {{ product.description | strip_html | json }},
+    {% if variant.sku != blank -%}
+      "sku": {{ variant.sku | json }},
+    {%- endif %}
+    "brand": {
+      "@type": "Brand",
+      "name": {{ product.vendor | json }}
+    },
+    "offers": [
+      {%- for offer_variant in product.variants -%}
+        {
+          "@type" : "Offer",
+          {%- if offer_variant.sku != blank -%}
+            "sku": {{ offer_variant.sku | json }},
+          {%- endif -%}
+          {%- if offer_variant.barcode.size == 12 -%}
+            "gtin12": {{ offer_variant.barcode }},
+          {%- endif -%}
+          {%- if offer_variant.barcode.size == 13 -%}
+            "gtin13": {{ offer_variant.barcode }},
+          {%- endif -%}
+          {%- if offer_variant.barcode.size == 14 -%}
+            "gtin14": {{ offer_variant.barcode }},
+          {%- endif -%}
+          "availability" : "http://schema.org/{% if offer_variant.available %}InStock{% else %}OutOfStock{% endif %}",
+          "price" : {{ offer_variant.price | divided_by: 100.00 | json }},
+          "priceCurrency" : {{ cart.currency.iso_code | json }},
+          "url" : {{ request.origin | append: offer_variant.url | json }}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+</script>
+
+{% schema %}
+{
+  "name": "AJI product page",
+  "class": "aji-pdp-section",
+  "settings": [
+    { "type": "paragraph", "content": "These texts show on every product that uses this template. Create another product template for a product that needs different copy." },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "The original AJI" },
+    { "type": "text", "id": "flavor", "label": "Flavor notes", "default": "Floral · Smooth · Bright" },
+    { "type": "richtext", "id": "intro", "label": "Short description", "info": "The full product description from the product admin shows in the Product details row." },
+    { "type": "header", "content": "Buy box" },
+    { "type": "text", "id": "pack_title", "label": "Pack name", "info": "Leave empty to show the selected variant." },
+    { "type": "text", "id": "pack_detail", "label": "Pack details" },
+    { "type": "text", "id": "button_label", "label": "Button label", "info": "Leave empty for Add to cart.", "default": "Get the good stuff" },
+    { "type": "range", "id": "max_quantity", "min": 1, "max": 48, "step": 1, "label": "Most items per order", "default": 24 },
+    { "type": "checkbox", "id": "show_installments", "label": "Show Shop Pay Installments message", "default": true },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout buttons", "default": true },
+    { "type": "text", "id": "note", "label": "Note under the button", "default": "Shipping and taxes calculated at checkout." }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "description",
+      "name": "Product description",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "Product details" },
+        { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Collapsible row",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "What's inside?" },
+        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Filtered water, jasmine green tea, honey, lemon juice.</p>" },
+        { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+      ]
+    },
+    {"type": "nutrition", "name": "Nutrition facts", "limit": 1, "settings": [{"type": "paragraph", "content": "Shows as an extra picture, with its own thumbnail, in the product gallery."}, {"type": "text", "id": "title", "label": "Heading", "default": "Nutrition Facts"}, {"type": "text", "id": "servings", "label": "Servings", "default": "1 serving per container"}, {"type": "text", "id": "serving_size", "label": "Serving size", "default": "1 Can (355ml/12fl oz)"}, {"type": "text", "id": "calories", "label": "Calories", "default": "100"}, {"type": "textarea", "id": "rows", "label": "Nutrients", "info": "One per line: name | amount | % Daily Value. Start a line with - to indent it, or -- to indent it twice. A line with only === starts the vitamins and minerals.", "default": "Total Fat | 0g | 0%\n- Saturated Fat | 0g | 0%\n- Trans Fat | 0g\nCholesterol | 0mg | 0%\nSodium | 0mg | 0%\nTotal Carbohydrate | 27g | 10%\n- Dietary Fiber | 0g | 0%\n- Total Sugars | 25g\n-- Includes 25g Added Sugars | | 51%\nProtein | 0g\n===\nVitamin D | 0mcg | 0%\nCalcium | 0mg | 0%\nIron | 0mg | 0%\nPotassium | 0mg | 0%"}, {"type": "textarea", "id": "footnote", "label": "Footnote", "default": "* The % Daily Value (DV) tells you how much a nutrient in a serving of food contributes to a daily diet. 2,000 calories a day is used for general nutrition advice."}, {"type": "text", "id": "note", "label": "Note under the label", "info": "For example the caffeine per can."}]}
+  ]
+}
+{% endschema %}

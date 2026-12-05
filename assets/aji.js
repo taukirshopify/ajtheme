@@ -1,4 +1,4 @@
-/* AJI Tea: small behaviours for the aji-* sections (mobile menu, product photos, quantity). */
+/* AJI Tea: small behaviours for the aji-* sections (mobile menu, product photos, quantity, variants). */
 (() => {
   const closeMenus = (except) => {
     document.querySelectorAll('.aji-menu[open]').forEach((menu) => {
@@ -52,13 +52,44 @@
     wrapper.querySelector('[data-aji-qty="1"]').setAttribute('aria-disabled', String(value >= max));
   }
 
+  // Products with several variants: keep the price and the button in step with the chosen variant.
+  function syncVariant(select) {
+    const option = select.selectedOptions[0];
+    const form = select.closest('form');
+    if (!option || !form) return;
+    const price = form.querySelector('[data-aji-price]');
+    if (price) {
+      price.textContent = '';
+      if (option.dataset.compare) {
+        const was = document.createElement('s');
+        was.textContent = option.dataset.compare;
+        price.append(was, ' ');
+      }
+      price.append(option.dataset.price);
+    }
+    const button = form.querySelector('button[type="submit"]');
+    if (button) {
+      const available = option.dataset.available === 'true';
+      button.disabled = !available;
+      const label = button.querySelector('span');
+      if (label) label.textContent = available ? button.dataset.labelAdd : button.dataset.labelSoldOut;
+    }
+  }
+
   document.addEventListener('change', (event) => {
     const wrapper = event.target.closest('.aji-qty');
     if (wrapper) syncQuantity(wrapper);
+    if (event.target.matches('[data-aji-variant]')) syncVariant(event.target);
   });
 
   const init = () => document.querySelectorAll('.aji-qty').forEach(syncQuantity);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
   document.addEventListener('shopify:section:load', init);
+  // Theme editor: selecting a gallery block (e.g. Nutrition facts) shows it.
+  document.addEventListener('shopify:block:select', (event) => {
+    const id = event.target.dataset && event.target.dataset.ajiPhotoTarget;
+    const button = id && document.querySelector(`[data-aji-photo="${id}"]`);
+    if (button) button.click();
+  });
 })();

@@ -1,134 +1,142 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
-      "type": "main-product",
+      "type": "aji-main-product",
+      "settings": {
+        "eyebrow": "The original AJI",
+        "flavor": "Floral · Smooth · Bright",
+        "intro": "<p>That first cold sip. Light jasmine, smooth honey, and a little lemon to bring it all together. Your lunch-break companion. Your sunny-day essential. Your new everyday tea.</p>",
+        "pack_title": "12-can pack",
+        "pack_detail": "12 × 12 fl oz (355 ml)",
+        "button_label": "Get the good stuff",
+        "max_quantity": 24,
+        "show_installments": true,
+        "show_dynamic_checkout": true,
+        "note": "Shipping and taxes calculated at checkout."
+      },
       "blocks": {
-        "vendor": {
-          "type": "text",
-          "settings": {
-            "text": "{{ product.vendor }}",
-            "text_style": "body"
-          }
-        },
-        "title": {
-          "type": "title",
-          "settings": {
-          }
-        },
-        "subtitle": {
-          "type": "text",
-          "settings": {
-            "text": "{{ product.metafields.descriptors.subtitle.value }}",
-            "text_style": "body"
-          }
-        },
-        "price": {
-          "type": "price",
-          "settings": {
-          }
-        },
-        "variant_picker": {
-          "type": "variant_picker",
-          "settings": {
-            "picker_type": "button"
-          }
-        },
-        "quantity_selector": {
-          "type": "quantity_selector",
-          "settings": {
-          }
-        },
-        "buy_buttons": {
-          "type": "buy_buttons",
-          "settings": {
-            "show_dynamic_checkout": true
-          }
-        },
         "description": {
           "type": "description",
           "settings": {
+            "title": "Product details",
+            "open": false
           }
         },
-        "share": {
-          "type": "share",
+        "inside": {
+          "type": "accordion",
           "settings": {
-            "share_label": "Share"
+            "title": "What’s inside?",
+            "content": "<p>Filtered water, jasmine green tea, honey, lemon juice. Naturally contains caffeine from green tea (66 mg per can). Honey is the only sweetener; this is not a sugar-free drink.</p>",
+            "open": false
+          }
+        },
+        "enjoy": {
+          "type": "accordion",
+          "settings": {
+            "title": "How to enjoy",
+            "content": "<p>Store in a cool, dry place. Refrigerate and enjoy cold, straight from the can or poured over ice. Try a lemon slice for an extra citrus finish.</p>",
+            "open": false
+          }
+        },
+        "nutrition": {
+          "type": "nutrition",
+          "settings": {
+            "title": "Nutrition Facts",
+            "servings": "1 serving per container",
+            "serving_size": "1 Can (355ml/12fl oz)",
+            "calories": "100",
+            "rows": "Total Fat | 0g | 0%\n- Saturated Fat | 0g | 0%\n- Trans Fat | 0g\nCholesterol | 0mg | 0%\nSodium | 0mg | 0%\nTotal Carbohydrate | 27g | 10%\n- Dietary Fiber | 0g | 0%\n- Total Sugars | 25g\n-- Includes 25g Added Sugars | | 51%\nProtein | 0g\n===\nVitamin D | 0mcg | 0%\nCalcium | 0mg | 0%\nIron | 0mg | 0%\nPotassium | 0mg | 0%",
+            "footnote": "* The % Daily Value (DV) tells you how much a nutrient in a serving of food contributes to a daily diet. 2,000 calories a day is used for general nutrition advice.",
+            "note": "Caffeine: 66 mg per can, naturally from green tea."
           }
         }
       },
       "block_order": [
-        "vendor",
-        "title",
-        "subtitle",
-        "price",
-        "variant_picker",
-        "quantity_selector",
-        "buy_buttons",
         "description",
-        "share"
-      ],
-      "settings": {
-        "enable_sticky_info": true,
-        "gallery_layout": "thumbnail",
-        "media_size": "small",
-        "mobile_thumbnails": "hide",
-        "hide_variants": false,
-        "enable_video_looping": false,
-        "padding_top": 20,
-        "padding_bottom": 12
-      }
+        "inside",
+        "enjoy",
+        "nutrition"
+      ]
     },
-    "collapsible-content": {
-      "type": "collapsible-content",
-      "disabled": true,
+    "ingredients": {
+      "type": "aji-ingredients",
+      "settings": {
+        "eyebrow": "Nature did the hard part",
+        "heading": "<p>Good things.</p><p><em>Simply brewed.</em></p>",
+        "intro": "Nothing complicated. Just a thoughtful blend of four ingredients that let the tea do the talking.",
+        "show_numbers": true,
+        "anchor": ""
+      },
       "blocks": {
-        "row-0": {
-          "type": "collapsible_row",
+        "tea": {
+          "type": "ingredient",
           "settings": {
-            "heading": "List a frequently asked question",
-            "icon": "bottle",
-            "row_content": "<p>Then provide an answer that will help your customer make an informed purchase.<\/p>",
-            "page": ""
+            "icon": "leaf",
+            "title": "Jasmine green tea",
+            "text": "Delicate floral notes with the fresh, clean character of real green tea."
           }
         },
-        "row-1": {
-          "type": "collapsible_row",
+        "honey": {
+          "type": "ingredient",
           "settings": {
-            "heading": "List another frequently asked question",
-            "icon": "box",
-            "row_content": "",
-            "page": ""
+            "icon": "honey",
+            "title": "Real honey",
+            "text": "Our only sweetener. A mellow, rounded sweetness in every sip."
           }
         },
-        "row-2": {
-          "type": "collapsible_row",
+        "lemon": {
+          "type": "ingredient",
           "settings": {
-            "heading": "List another frequently asked question",
-            "icon": "apple",
-            "row_content": "",
-            "page": ""
+            "icon": "lemon",
+            "title": "A splash of lemon",
+            "text": "A bright citrus finish that keeps things crisp and refreshing."
+          }
+        },
+        "water": {
+          "type": "ingredient",
+          "settings": {
+            "icon": "water",
+            "title": "Filtered water",
+            "text": "A clean canvas for all those beautiful, simple flavors."
+          }
+        },
+        "no_hfcs": {
+          "type": "free_from",
+          "settings": {
+            "text": "No high fructose corn syrup"
+          }
+        },
+        "no_preservatives": {
+          "type": "free_from",
+          "settings": {
+            "text": "No preservatives"
+          }
+        },
+        "no_artificial": {
+          "type": "free_from",
+          "settings": {
+            "text": "No artificial sweeteners"
           }
         }
       },
       "block_order": [
-        "row-0",
-        "row-1",
-        "row-2"
-      ],
-      "settings": {
-        "caption": "Introduce your content",
-        "heading": "Answer your customers' common questions",
-        "heading_size": "h2",
-        "heading_alignment": "center",
-        "layout": "section",
-        "color_scheme": "background-1",
-        "container_color_scheme": "background-1",
-        "open_first_collapsible_row": true,
-        "image_ratio": "adapt",
-        "desktop_layout": "image_second",
-        "padding_top": 32,
-        "padding_bottom": 32
-      }
+        "tea",
+        "honey",
+        "lemon",
+        "water",
+        "no_hfcs",
+        "no_preservatives",
+        "no_artificial"
+      ]
     },
     "product-recommendations": {
       "type": "product-recommendations",
@@ -150,7 +158,7 @@
   },
   "order": [
     "main",
-    "collapsible-content",
+    "ingredients",
     "product-recommendations"
   ]
 }
