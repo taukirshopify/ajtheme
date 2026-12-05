@@ -1,0 +1,7 @@
+{%- comment -%}
+  Renders one AJI line icon from the sprite in snippets/aji-icon-sprite.liquid.
+  Accepts:
+  - name {String}: jasmine, leaf, honey, lemon, water, bag, cup, book, label, can, home, mail, store, social, check
+  - class {String}: extra classes (optional)
+{%- endcomment -%}
+<svg class="aji-icon{% if class != blank %} {{ class }}{% endif %}" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="#aji-{{ name }}"/></svg>

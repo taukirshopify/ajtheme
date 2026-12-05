@@ -1,0 +1,24 @@
+{%- if section.settings.show and section.settings.text != blank -%}
+  <div class="aji aji-announcement" role="region" aria-label="{{ 'sections.header.announcement' | t }}">
+    <p>
+      {%- if section.settings.link != blank -%}<a href="{{ section.settings.link }}">{%- endif -%}
+      {{- section.settings.text | escape -}}
+      {%- if section.settings.text_secondary != blank -%}
+        <span class="aji-announcement__secondary">{{ section.settings.text_secondary | escape }}</span>
+      {%- endif -%}
+      {%- if section.settings.link != blank -%}</a>{%- endif -%}
+    </p>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "AJI announcement",
+  "settings": [
+    { "type": "checkbox", "id": "show", "label": "Show announcement", "default": true },
+    { "type": "text", "id": "text", "label": "Message", "default": "Indonesian roots. Everyday refreshment." },
+    { "type": "text", "id": "text_secondary", "label": "Second message", "info": "Hidden on phones.", "default": "Brewed with real tea & real honey." },
+    { "type": "url", "id": "link", "label": "Link" }
+  ]
+}
+{% endschema %}

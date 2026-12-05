@@ -1,0 +1,13 @@
+{%- comment -%} Extra faces of the theme fonts that the AJI sections use: heading italic (accent words), heading bold italic (footer wordmark), body 500 and 600. {%- endcomment -%}
+{%- liquid
+  assign heading_italic = settings.type_header_font | font_modify: 'style', 'italic'
+  assign heading_bold_italic = heading_italic | font_modify: 'weight', 'bold'
+  assign body_medium = settings.type_body_font | font_modify: 'weight', '500'
+  assign body_semibold = settings.type_body_font | font_modify: 'weight', '600'
+-%}
+{% style %}
+  {%- if heading_italic -%}{{ heading_italic | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if heading_bold_italic -%}{{ heading_bold_italic | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if body_medium -%}{{ body_medium | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if body_semibold -%}{{ body_semibold | font_face: font_display: 'swap' }}{%- endif -%}
+{% endstyle %}

@@ -1,0 +1,99 @@
+{%- liquid
+  assign ingredient_count = 0
+  assign free_count = 0
+  for block in section.blocks
+    if block.type == 'ingredient'
+      assign ingredient_count = ingredient_count | plus: 1
+    else
+      assign free_count = free_count | plus: 1
+    endif
+  endfor
+-%}
+<div class="aji aji-ingredients aji-pad"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handle }}"{% endif %}>
+  {%- if section.settings.eyebrow != blank -%}
+    <p class="aji-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+  {%- endif -%}
+  {%- if section.settings.heading != blank -%}
+    <h2>{%- render 'aji-lines', text: section.settings.heading -%}</h2>
+  {%- endif -%}
+  {%- if section.settings.intro != blank -%}
+    <p class="aji-ingredients__intro">{{ section.settings.intro | escape }}</p>
+  {%- endif -%}
+
+  {%- if ingredient_count > 0 -%}
+    <ul class="aji-ingredients__grid" role="list" style="--aji-cols: {{ ingredient_count | at_most: 4 }};">
+      {%- assign number = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'ingredient' -%}
+          {%- assign number = number | plus: 1 -%}
+          <li class="aji-ingredient" {{ block.shopify_attributes }}>
+            <span class="aji-ingredient__icon aji-ingredient__icon--{{ block.settings.icon }}">{%- render 'aji-icon', name: block.settings.icon -%}</span>
+            <div>
+              {%- if section.settings.show_numbers -%}
+                <span class="aji-ingredient__number">{% if number < 10 %}0{% endif %}{{ number }}</span>
+              {%- endif -%}
+              <h3>{{ block.settings.title | escape }}</h3>
+              {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+            </div>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  {%- if free_count > 0 -%}
+    <ul class="aji-free-from" role="list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'free_from' -%}
+          <li {{ block.shopify_attributes }}>{%- render 'aji-icon', name: 'check' -%}{{ block.settings.text | escape }}</li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "AJI ingredients",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Nature did the hard part" },
+    { "type": "richtext", "id": "heading", "label": "Heading", "info": "Each paragraph is a line. Use italic for the accent words.", "default": "<p>Good things.</p><p><em>Simply brewed.</em></p>" },
+    { "type": "textarea", "id": "intro", "label": "Introduction", "default": "Nothing complicated. Just a thoughtful blend of four ingredients that let the tea do the talking." },
+    { "type": "checkbox", "id": "show_numbers", "label": "Number the ingredients", "default": true },
+    { "type": "header", "content": "Advanced" },
+    { "type": "text", "id": "anchor", "label": "Anchor ID", "info": "Lets links like /#ingredients jump to this section.", "default": "ingredients" }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "leaf",
+          "options": [
+            { "value": "leaf", "label": "Tea leaf" }, { "value": "honey", "label": "Honey" }, { "value": "lemon", "label": "Lemon" },
+            { "value": "water", "label": "Water drop" }, { "value": "jasmine", "label": "Jasmine flower" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Name", "default": "Jasmine green tea" },
+        { "type": "textarea", "id": "text", "label": "Description", "default": "Delicate floral notes with the fresh, clean character of real green tea." }
+      ]
+    },
+    {
+      "type": "free_from",
+      "name": "Free-from claim",
+      "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "No preservatives" } ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "AJI ingredients",
+      "blocks": [
+        { "type": "ingredient", "settings": { "icon": "leaf", "title": "Jasmine green tea" } },
+        { "type": "ingredient", "settings": { "icon": "honey", "title": "Real honey", "text": "Our only sweetener. A mellow, rounded sweetness in every sip." } },
+        { "type": "free_from", "settings": { "text": "No preservatives" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

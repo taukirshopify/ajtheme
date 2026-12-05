@@ -1,19 +1,28 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": {
-    "colors_solid_button_labels": "#fcfcfc",
-    "colors_accent_1": "#e22120",
+    "colors_solid_button_labels": "#fff9e9",
+    "colors_accent_1": "#b93425",
     "gradient_accent_1": "",
-    "colors_accent_2": "#020912",
+    "colors_accent_2": "#243c2c",
     "gradient_accent_2": "",
-    "colors_text": "#020912",
-    "colors_outline_button_labels": "#020912",
-    "colors_background_1": "#fcfcfc",
+    "colors_text": "#243c2c",
+    "colors_outline_button_labels": "#243c2c",
+    "colors_background_1": "#f7f3e8",
     "gradient_background_1": "",
-    "colors_background_2": "#e4f6ff",
+    "colors_background_2": "#e6e9d9",
     "gradient_background_2": "",
-    "type_header_font": "archivo_n4",
+    "type_header_font": "playfair_display_n5",
     "heading_scale": 125,
-    "type_body_font": "anonymous_pro_n4",
+    "type_body_font": "dm_sans_n4",
     "body_scale": 105,
     "page_width": 1400,
     "spacing_sections": 20,
@@ -21,7 +30,7 @@
     "spacing_grid_vertical": 24,
     "buttons_border_thickness": 1,
     "buttons_border_opacity": 100,
-    "buttons_radius": 0,
+    "buttons_radius": 2,
     "buttons_shadow_opacity": 0,
     "buttons_shadow_horizontal_offset": 0,
     "buttons_shadow_vertical_offset": 0,
@@ -35,7 +44,7 @@
     "variant_pills_shadow_blur": 0,
     "inputs_border_thickness": 1,
     "inputs_border_opacity": 55,
-    "inputs_radius": 0,
+    "inputs_radius": 2,
     "inputs_shadow_opacity": 0,
     "inputs_shadow_horizontal_offset": 0,
     "inputs_shadow_vertical_offset": 0,
@@ -95,7 +104,7 @@
     "predictive_search_enabled": true,
     "predictive_search_show_vendor": false,
     "predictive_search_show_price": false,
-    "favicon": "shopify:\/\/shop_images\/WhatsApp_Image_2022-07-21_at_5.37.56_PM.jpg",
+    "favicon": "shopify://shop_images/WhatsApp_Image_2022-07-21_at_5.37.56_PM.jpg",
     "currency_code_enabled": true,
     "cart_type": "notification",
     "show_vendor": false,
@@ -116,14 +125,13 @@
         "block_order": [
           "announcement-bar-0"
         ],
-        "settings": {
-        }
+        "settings": {}
       },
       "header": {
         "type": "header",
         "settings": {
           "color_scheme": "background-1",
-          "logo": "shopify:\/\/shop_images\/Logo_bee_White_Background_2.png",
+          "logo": "shopify://shop_images/Logo_bee_White_Background_2.png",
           "logo_width": 100,
           "logo_position": "middle-left",
           "menu": "main-menu",
@@ -149,7 +157,7 @@
             "type": "text",
             "settings": {
               "heading": "Contact Us",
-              "subtext": "<p>Aji Tea LLC<\/p><p>ajiteaus@gmail.com<\/p><p>Dameron, MD<\/p>"
+              "subtext": "<p>Aji Tea LLC</p><p>ajiteaus@gmail.com</p><p>Dameron, MD</p>"
             }
           },
           "image": {
@@ -198,13 +206,11 @@
           "footermenu": "footer",
           "text": "Follow Us",
           "social": "",
-          "social1": "https:\/\/www.instagram.com\/drinkajitea"
+          "social1": "https://www.instagram.com/drinkajitea"
         }
       }
     },
-    "content_for_index": [
-
-    ]
+    "content_for_index": []
   },
   "presets": {
     "Default": {
@@ -323,8 +329,7 @@
           "block_order": [
             "announcement-bar-0"
           ],
-          "settings": {
-          }
+          "settings": {}
         },
         "header": {
           "type": "header",
@@ -356,7 +361,7 @@
               "type": "text",
               "settings": {
                 "heading": "Heading",
-                "subtext": "<p>Share contact information, store details, and brand content with your customers.<\/p>"
+                "subtext": "<p>Share contact information, store details, and brand content with your customers.</p>"
               }
             },
             "image": {

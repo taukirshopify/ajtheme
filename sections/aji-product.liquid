@@ -1,0 +1,176 @@
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign product = section.settings.product
+  assign variant = product.selected_or_first_available_variant
+  assign image_1 = section.settings.image_1 | default: product.featured_image
+  assign image_2 = section.settings.image_2
+  assign alt_1 = image_1.alt | default: product.title
+  assign alt_2 = image_2.alt | default: section.settings.image_2_label
+  assign form_id = 'aji-product-form-' | append: section.id
+  assign max_qty = section.settings.max_quantity
+  if variant.inventory_management == 'shopify' and variant.inventory_policy == 'deny' and variant.inventory_quantity > 0
+    assign max_qty = max_qty | at_most: variant.inventory_quantity
+  endif
+-%}
+<div class="aji aji-product aji-pad"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handle }}"{% endif %}>
+  <div class="aji-product__media" data-aji-media>
+    {%- if section.settings.tag != blank -%}
+      <p class="aji-eyebrow aji-product__tag">{{ section.settings.tag | escape }}</p>
+    {%- endif -%}
+    <div class="aji-product__frame" data-aji-photo-target="1">
+      {%- if image_1 != blank -%}
+        {{ image_1 | image_url: width: 1400 | image_tag: widths: '400, 600, 800, 1000, 1200, 1400', sizes: '(min-width: 701px) 42vw, 86vw', loading: 'lazy', class: 'aji-product__img', alt: alt_1 }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'aji-product__img aji-placeholder' }}
+      {%- endif -%}
+    </div>
+    {%- if image_2 != blank -%}
+      <div class="aji-product__frame" data-aji-photo-target="2" hidden>
+        {{ image_2 | image_url: width: 1400 | image_tag: widths: '400, 600, 800, 1000, 1200, 1400', sizes: '(min-width: 701px) 42vw, 86vw', loading: 'lazy', class: 'aji-product__img', alt: alt_2 }}
+      </div>
+      <div class="aji-photo-options" role="group" aria-label="{{ 'aji.product_images' | t }}">
+        <button type="button" data-aji-photo="1" aria-pressed="true">{%- render 'aji-icon', name: 'can' -%}{{ section.settings.image_1_label | escape }}</button>
+        <button type="button" data-aji-photo="2" aria-pressed="false">{%- render 'aji-icon', name: 'label' -%}{{ section.settings.image_2_label | escape }}</button>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="aji-product__copy">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="aji-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2>{%- render 'aji-lines', text: section.settings.heading -%}</h2>
+    {%- endif -%}
+    {%- if section.settings.flavor != blank -%}
+      <p class="aji-flavor">{{ section.settings.flavor | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.description != blank -%}
+      <div class="aji-product__desc">{{ section.settings.description }}</div>
+    {%- endif -%}
+
+    {%- if product != blank -%}
+      <product-form class="aji-product__form">
+        {%- form 'product', product, id: form_id, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+          <input type="hidden" name="id" value="{{ variant.id }}">
+          <div class="aji-pack">
+            <div>
+              <span class="aji-pack__title">{{ section.settings.pack_title | default: product.title | escape }}</span>
+              {%- if section.settings.pack_detail != blank -%}
+                <span class="aji-pack__detail">{{ section.settings.pack_detail | escape }}</span>
+              {%- endif -%}
+            </div>
+            <span class="aji-price">
+              {%- if variant.compare_at_price > variant.price -%}
+                <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+                <s>{{ variant.compare_at_price | money }}</s>
+                <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+              {%- endif -%}
+              {{- variant.price | money -}}
+            </span>
+          </div>
+          {%- if section.settings.show_installments -%}
+            <div class="aji-installments">{{ form | payment_terms }}</div>
+          {%- endif -%}
+          <div class="aji-purchase">
+            <div class="aji-qty">
+              <button type="button" class="aji-qty__btn" data-aji-qty="-1" aria-label="{{ 'products.product.quantity.decrease' | t: product: product.title | escape }}">{%- render 'aji-icon', name: 'minus' -%}</button>
+              <label class="visually-hidden" for="Quantity-{{ section.id }}">{{ 'products.product.quantity.input_label' | t: product: product.title | escape }}</label>
+              <input class="aji-qty__input" id="Quantity-{{ section.id }}" type="number" name="quantity" value="1" min="1" max="{{ max_qty }}" step="1" inputmode="numeric">
+              <button type="button" class="aji-qty__btn" data-aji-qty="1" aria-label="{{ 'products.product.quantity.increase' | t: product: product.title | escape }}">{%- render 'aji-icon', name: 'plus' -%}</button>
+            </div>
+            <button type="submit" name="add" class="aji-button"{% unless variant.available %} disabled{% endunless %}>
+              <span>
+                {%- if variant.available -%}
+                  {%- if section.settings.button_label != blank -%}{{ section.settings.button_label | escape }}{%- else -%}{{ 'products.product.add_to_cart' | t }}{%- endif -%}
+                {%- else -%}
+                  {{- 'products.product.sold_out' | t -}}
+                {%- endif -%}
+              </span>
+              {%- render 'aji-icon', name: 'bag' -%}
+              <div class="aji-spinner loading-overlay__spinner hidden">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 66 66"><circle fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" cx="33" cy="33" r="28" stroke-dasharray="120 60"></circle></svg>
+              </div>
+            </button>
+          </div>
+          <div class="product-form__error-message-wrapper aji-form-error" role="alert" hidden>
+            <span class="product-form__error-message"></span>
+          </div>
+          {%- if section.settings.show_dynamic_checkout -%}
+            {{ form | payment_button }}
+          {%- endif -%}
+        {%- endform -%}
+      </product-form>
+    {%- else -%}
+      <div class="aji-purchase">
+        <button type="button" class="aji-button" disabled><span>{{ 'products.product.unavailable' | t }}</span>{%- render 'aji-icon', name: 'bag' -%}</button>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.note != blank -%}
+      <p class="aji-shop-note">{{ section.settings.note | escape }}</p>
+    {%- endif -%}
+
+    {%- for block in section.blocks -%}
+      <details class="aji-accordion" {{ block.shopify_attributes }}>
+        <summary>{{ block.settings.title | escape }}{%- render 'aji-accordion-mark' -%}</summary>
+        <div class="aji-accordion__body">{{ block.settings.content }}</div>
+      </details>
+    {%- endfor -%}
+
+    {%- if section.settings.link_label != blank and product != blank -%}
+      <a class="aji-text-link" href="{{ product.url }}">{{ section.settings.link_label | escape }}{%- render 'aji-icon', name: 'label' -%}</a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "AJI featured product",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "header", "content": "Images" },
+    { "type": "image_picker", "id": "image_1", "label": "First image", "info": "Leave empty to use the product's featured image." },
+    { "type": "text", "id": "image_1_label", "label": "First image button", "default": "The tea" },
+    { "type": "image_picker", "id": "image_2", "label": "Second image", "info": "Adds buttons to switch between the two images." },
+    { "type": "text", "id": "image_2_label", "label": "Second image button", "default": "Nutrition label" },
+    { "type": "text", "id": "tag", "label": "Image label", "default": "Meet your fridge staple" },
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "The original AJI" },
+    { "type": "richtext", "id": "heading", "label": "Heading", "info": "Each paragraph is a line. Use italic for the accent words.", "default": "<p>Jasmine green tea.</p><p><em>Honey, yes.</em></p>" },
+    { "type": "text", "id": "flavor", "label": "Flavor notes", "default": "Floral · Smooth · Bright" },
+    { "type": "richtext", "id": "description", "label": "Description", "default": "<p>That first cold sip. Light jasmine, smooth honey, and a little lemon to bring it all together. Your lunch-break companion. Your sunny-day essential. Your new everyday tea.</p>" },
+    { "type": "header", "content": "Buy box" },
+    { "type": "text", "id": "pack_title", "label": "Pack name", "info": "Leave empty to show the product title.", "default": "12-can pack" },
+    { "type": "text", "id": "pack_detail", "label": "Pack details", "default": "12 × 12 fl oz (355 ml)" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Get the good stuff" },
+    { "type": "range", "id": "max_quantity", "min": 1, "max": 48, "step": 1, "label": "Most cases per order", "default": 24 },
+    { "type": "checkbox", "id": "show_installments", "label": "Show Shop Pay Installments message", "default": true },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout buttons", "default": false },
+    { "type": "text", "id": "note", "label": "Note under the button", "default": "Shipping and taxes calculated at checkout." },
+    { "type": "text", "id": "link_label", "label": "Product page link", "default": "Full product details" },
+    { "type": "header", "content": "Advanced" },
+    { "type": "text", "id": "anchor", "label": "Anchor ID", "info": "Lets links like /#tea jump to this section.", "default": "tea" }
+  ],
+  "blocks": [
+    {
+      "type": "accordion",
+      "name": "Collapsible row",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "What's inside?" },
+        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Filtered water, jasmine green tea, honey, lemon juice.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "AJI featured product",
+      "blocks": [
+        { "type": "accordion", "settings": { "title": "What's inside?" } },
+        { "type": "accordion", "settings": { "title": "How to enjoy", "content": "<p>Refrigerate and enjoy cold, straight from the can or poured over ice.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

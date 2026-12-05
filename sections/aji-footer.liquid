@@ -1,0 +1,97 @@
+{%- liquid
+  assign column_count = 0
+  for block in section.blocks
+    assign column_count = column_count | plus: 1
+  endfor
+-%}
+<footer class="aji aji-footer" style="--aji-footer-cols: {{ column_count | at_least: 1 }};">
+  <div class="aji-footer__top">
+    <div class="aji-footer__brand">
+      <a class="aji-footer__wordmark" href="{{ routes.root_url }}">{{ section.settings.wordmark | default: shop.name | escape }}</a>
+      {%- if section.settings.tagline != blank -%}
+        <p class="aji-footer__tagline">{{ section.settings.tagline | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- for block in section.blocks -%}
+      {%- assign menu = linklists[block.settings.menu] -%}
+      {%- if block.settings.heading != blank -%}{%- assign nav_label = block.settings.heading -%}{%- else -%}{%- assign nav_label = 'aji.footer' | t -%}{%- endif -%}
+      <nav {{ block.shopify_attributes }} aria-label="{{ nav_label | escape }}">
+        {%- if block.settings.heading != blank -%}
+          <p class="aji-footer__heading">{{ block.settings.heading | escape }}</p>
+        {%- endif -%}
+        {%- if menu.links.size > 0 -%}
+          <ul class="aji-footer__links" role="list">
+            {%- for link in menu.links -%}
+              {%- liquid
+                assign icon = blank
+                if block.settings.show_icons
+                  assign url = link.url | downcase
+                  if url contains 'instagram'
+                    assign icon = 'social'
+                  elsif url contains 'contact' or url contains 'mailto:'
+                    assign icon = 'mail'
+                  elsif url contains 'reseller' or url contains 'stockist' or url contains 'wholesale'
+                    assign icon = 'store'
+                  endif
+                endif
+              -%}
+              <li>
+                <a href="{{ link.url }}"{% if link.url contains '://' %} target="_blank" rel="noopener"{% endif %}>
+                  {{- link.title | escape -}}
+                  {%- if icon != blank -%}{%- render 'aji-icon', name: icon -%}{%- endif -%}
+                  {%- if link.url contains '://' -%}<span class="visually-hidden"> ({{ 'accessibility.link_messages.new_window' | t }})</span>{%- endif -%}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </nav>
+    {%- endfor -%}
+  </div>
+
+  <div class="aji-footer__bottom">
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. {{ section.settings.copyright | escape }}</p>
+    {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+      <ul class="aji-footer__pay" role="list" aria-label="{{ 'aji.payment_methods' | t }}">
+        {%- for type in shop.enabled_payment_types -%}
+          <li>{{ type | payment_type_svg_tag }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- if section.settings.show_policies and shop.policies.size > 0 -%}
+      <ul class="aji-footer__policies" role="list" aria-label="{{ 'aji.policies' | t }}">
+        {%- for policy in shop.policies -%}
+          {%- if policy != blank -%}
+            <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "AJI footer",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "wordmark", "label": "Wordmark", "default": "Aji Tea" },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Real tea. Real honey. A little sip of home." },
+    { "type": "text", "id": "copyright", "label": "Copyright line", "info": "Shown after the year and store name.", "default": "Sip something good." },
+    { "type": "checkbox", "id": "show_policies", "label": "Show store policy links", "info": "Lists the policies set in Settings > Policies.", "default": true },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "links",
+      "name": "Link column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Explore" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" },
+        { "type": "checkbox", "id": "show_icons", "label": "Show icons", "info": "Adds an icon to contact, stockist and Instagram links.", "default": true }
+      ]
+    }
+  ]
+}
+{% endschema %}

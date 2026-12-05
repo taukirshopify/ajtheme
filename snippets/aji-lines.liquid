@@ -1,0 +1,10 @@
+{%- comment -%}
+  Turns a richtext value into inline heading text: each paragraph becomes a line (joined with <br>),
+  so a merchant writes one line per paragraph and uses italic for the accent word.
+  Accepts:
+  - text {String}: richtext setting value
+{%- endcomment -%}
+{%- liquid
+  assign lines = text | strip_newlines | strip | replace: '</p><p>', '<br>' | remove: '<p>' | remove: '</p>'
+  echo lines
+-%}

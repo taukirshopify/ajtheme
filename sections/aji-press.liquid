@@ -1,0 +1,63 @@
+<div class="aji aji-press aji-pad"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handle }}"{% endif %}>
+  <div>
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="aji-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2>{%- render 'aji-lines', text: section.settings.heading -%}</h2>
+    {%- endif -%}
+  </div>
+  <div class="aji-press__list">
+    {%- for block in section.blocks -%}
+      <article class="aji-press__item" {{ block.shopify_attributes }}>
+        <span class="aji-press__logo">
+          {%- if block.settings.logo != blank -%}
+            {{ block.settings.logo | image_url: width: 400 | image_tag: loading: 'lazy', alt: block.settings.publication }}
+          {%- else -%}
+            {{- block.settings.publication | escape -}}<span>{{ block.settings.publication_suffix | escape }}</span>
+          {%- endif -%}
+        </span>
+        {%- if block.settings.title != blank -%}<h3>{{ block.settings.title | escape }}</h3>{%- endif -%}
+        {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+        {%- if block.settings.link_label != blank and block.settings.link != blank -%}
+          <a class="aji-text-link" href="{{ block.settings.link }}"{% if block.settings.link contains '://' %} target="_blank" rel="noopener"{% endif %}>
+            {{- block.settings.link_label | escape -}}
+            {%- render 'aji-icon', name: 'book' -%}
+            {%- if block.settings.link contains '://' -%}<span class="visually-hidden"> ({{ 'accessibility.link_messages.new_window' | t }})</span>{%- endif -%}
+          </a>
+        {%- endif -%}
+        {%- if block.settings.note != blank -%}<small>{{ block.settings.note | escape }}</small>{%- endif -%}
+      </article>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "AJI press",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "The AJI journey" },
+    { "type": "richtext", "id": "heading", "label": "Heading", "info": "Each paragraph is a line. Use italic for the accent words.", "default": "<p>A small brand.</p><p><em>A story worth sharing.</em></p>" },
+    { "type": "header", "content": "Advanced" },
+    { "type": "text", "id": "anchor", "label": "Anchor ID" }
+  ],
+  "blocks": [
+    {
+      "type": "article",
+      "name": "Press mention",
+      "settings": [
+        { "type": "text", "id": "publication", "label": "Publication", "default": "BevNET" },
+        { "type": "text", "id": "publication_suffix", "label": "Publication suffix", "default": ".com" },
+        { "type": "image_picker", "id": "logo", "label": "Publication logo", "info": "Replaces the publication name." },
+        { "type": "text", "id": "title", "label": "Headline", "default": "Aji Tea Now Available in D.C." },
+        { "type": "textarea", "id": "text", "label": "Summary" },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Read the story" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "note", "label": "Small print" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "AJI press", "blocks": [ { "type": "article" } ] } ]
+}
+{% endschema %}

@@ -1,0 +1,33 @@
+<div class="aji aji-closing"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handle }}"{% endif %}>
+  {%- if section.settings.show_icon -%}
+    <span class="aji-closing__icon">{%- render 'aji-icon', name: 'jasmine' -%}</span>
+  {%- endif -%}
+  {%- if section.settings.eyebrow != blank -%}
+    <p class="aji-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+  {%- endif -%}
+  {%- if section.settings.heading != blank -%}
+    <h2>{%- render 'aji-lines', text: section.settings.heading -%}</h2>
+  {%- endif -%}
+  {%- if section.settings.button_label != blank -%}
+    <a class="aji-button" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
+      <span>{{ section.settings.button_label | escape }}</span>
+      {%- render 'aji-icon', name: 'home' -%}
+    </a>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "AJI closing",
+  "settings": [
+    { "type": "checkbox", "id": "show_icon", "label": "Show jasmine icon", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Make room for a simple pleasure" },
+    { "type": "richtext", "id": "heading", "label": "Heading", "info": "Each paragraph is a line. Use italic for the accent words.", "default": "<p>Your everyday,</p><p><em>a little sweeter.</em></p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Bring AJI home" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "header", "content": "Advanced" },
+    { "type": "text", "id": "anchor", "label": "Anchor ID" }
+  ],
+  "presets": [{ "name": "AJI closing" }]
+}
+{% endschema %}

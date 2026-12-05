@@ -1,0 +1,46 @@
+<div class="aji aji-faq aji-pad"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handle }}"{% endif %}>
+  <div>
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="aji-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2>{%- render 'aji-lines', text: section.settings.heading -%}</h2>
+    {%- endif -%}
+    {%- if section.settings.intro != blank -%}
+      <p class="aji-faq__intro">{{ section.settings.intro | escape }}</p>
+    {%- endif -%}
+  </div>
+  <div>
+    {%- for block in section.blocks -%}
+      <details class="aji-accordion" {{ block.shopify_attributes }}>
+        <summary>{{ block.settings.question | escape }}{%- render 'aji-accordion-mark' -%}</summary>
+        <div class="aji-accordion__body">{{ block.settings.answer }}</div>
+      </details>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "AJI FAQ",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "A little tea talk" },
+    { "type": "richtext", "id": "heading", "label": "Heading", "info": "Use italic for the accent word.", "default": "<p>Glad you <em>asked.</em></p>" },
+    { "type": "text", "id": "intro", "label": "Introduction", "default": "Get to know your next favorite sip." },
+    { "type": "header", "content": "Advanced" },
+    { "type": "text", "id": "anchor", "label": "Anchor ID", "default": "faq" }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "What does AJI Tea taste like?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Light and floral, with smooth honey sweetness and a bright lemon finish.</p>" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "AJI FAQ", "blocks": [ { "type": "question" } ] } ]
+}
+{% endschema %}

@@ -1,0 +1,40 @@
+<div class="aji aji-ticker">
+  <ul class="aji-ticker__list" role="list" aria-label="{{ 'aji.product_highlights' | t }}">
+    {%- for block in section.blocks -%}
+      <li class="aji-ticker__item" {{ block.shopify_attributes }}>
+        <span>{{ block.settings.text | escape }}</span>
+        {%- if section.settings.icon != 'none' -%}{%- render 'aji-icon', name: section.settings.icon -%}{%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "AJI highlights strip",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "select", "id": "icon", "label": "Divider icon", "default": "jasmine",
+      "options": [
+        { "value": "jasmine", "label": "Jasmine" }, { "value": "leaf", "label": "Leaf" },
+        { "value": "honey", "label": "Honey" }, { "value": "lemon", "label": "Lemon" }, { "value": "none", "label": "None" }
+      ]
+    }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Highlight", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Real tea" } ] }
+  ],
+  "presets": [
+    {
+      "name": "AJI highlights strip",
+      "blocks": [
+        { "type": "item", "settings": { "text": "Real tea" } },
+        { "type": "item", "settings": { "text": "Real honey" } },
+        { "type": "item", "settings": { "text": "Indonesian soul" } },
+        { "type": "item", "settings": { "text": "Ready when you are" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

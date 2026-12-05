@@ -1,0 +1,78 @@
+{%- assign image = section.settings.image -%}
+<div class="aji aji-hero"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handle }}"{% endif %}>
+  <div class="aji-hero__copy">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="aji-eyebrow aji-hero__eyebrow">
+        {%- if section.settings.show_flower -%}<span class="aji-flower">{%- render 'aji-icon', name: 'jasmine' -%}</span>{%- endif -%}
+        {{- section.settings.eyebrow | escape -}}
+      </p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h1 class="aji-display">{%- render 'aji-lines', text: section.settings.heading -%}</h1>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <p class="aji-hero__desc">{{ section.settings.text | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a class="aji-button" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
+        <span>{{ section.settings.button_label | escape }}</span>
+        {%- render 'aji-icon', name: 'cup' -%}
+      </a>
+    {%- endif -%}
+    {%- if section.settings.note != blank -%}
+      <div class="aji-hero__note">
+        <span>{%- render 'aji-icon', name: 'jasmine' -%}</span>
+        <p>{%- render 'aji-lines', text: section.settings.note -%}</p>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="aji-hero__visual">
+    {%- if image != blank -%}
+      {{ image | image_url: width: 1800 | image_tag: widths: '500, 750, 1000, 1300, 1600, 1800', sizes: '(min-width: 701px) 50vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: image.alt }}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'aji-placeholder' }}
+    {%- endif -%}
+    {%- if section.settings.show_roundel -%}
+      <div class="aji-roundel" role="img" aria-label="{{ section.settings.roundel_top | append: ' ' | append: section.settings.roundel_script | append: ' ' | append: section.settings.roundel_bottom | strip | escape }}">
+        <span aria-hidden="true">{{ section.settings.roundel_top | escape }}</span>
+        <span class="aji-roundel__script" aria-hidden="true">{{ section.settings.roundel_script | escape }}</span>
+        <span class="aji-roundel__small" aria-hidden="true">{{ section.settings.roundel_bottom | escape }}</span>
+      </div>
+    {%- endif -%}
+    {%- if section.settings.caption_left != blank or section.settings.caption_right != blank -%}
+      <div class="aji-hero__caption">
+        <span>{{ section.settings.caption_left | escape }}</span>
+        <span>{{ section.settings.caption_right | escape }}</span>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "AJI hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "A taste of tradition" },
+    { "type": "checkbox", "id": "show_flower", "label": "Show jasmine icon", "default": true },
+    { "type": "richtext", "id": "heading", "label": "Heading", "info": "Each paragraph is a line. Use italic for the accent word.", "default": "<p>A little sip</p><p>of <em>home.</em></p>" },
+    { "type": "textarea", "id": "text", "label": "Description", "default": "Fragrant jasmine green tea. A touch of real honey. A refreshing little ritual, rooted in Indonesia and made for wherever life takes you." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Find your everyday tea" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "richtext", "id": "note", "label": "Note", "info": "Each paragraph is a line.", "default": "<p>Four simple ingredients.</p><p>A whole lot to love.</p>" },
+    { "type": "header", "content": "Badge" },
+    { "type": "checkbox", "id": "show_roundel", "label": "Show badge", "default": true },
+    { "type": "text", "id": "roundel_top", "label": "Badge top line", "default": "Real" },
+    { "type": "text", "id": "roundel_script", "label": "Badge script line", "default": "honey." },
+    { "type": "text", "id": "roundel_bottom", "label": "Badge bottom line", "default": "Always." },
+    { "type": "header", "content": "Image caption" },
+    { "type": "text", "id": "caption_left", "label": "Left", "default": "Jasmine green tea + honey" },
+    { "type": "text", "id": "caption_right", "label": "Right", "info": "Hidden on smaller screens.", "default": "12 fl oz of pure refreshment" },
+    { "type": "header", "content": "Advanced" },
+    { "type": "text", "id": "anchor", "label": "Anchor ID", "info": "Lets links like /#hero jump to this section." }
+  ],
+  "presets": [{ "name": "AJI hero" }]
+}
+{% endschema %}

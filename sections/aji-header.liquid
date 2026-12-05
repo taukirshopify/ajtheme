@@ -1,0 +1,117 @@
+{{ 'component-cart-notification.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'cart-notification.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign menu = linklists[section.settings.menu]
+  assign logo = section.settings.logo
+-%}
+
+<div class="aji aji-header-wrap" style="--aji-logo-width: {{ section.settings.logo_width }}px;">
+  <header class="aji-header">
+    <a class="aji-brand" href="{{ routes.root_url }}">
+      {%- if logo != blank -%}
+        {{ logo | image_url: width: 400 | image_tag: widths: '120, 200, 300, 400', sizes: '120px', alt: shop.name, loading: 'eager' }}
+      {%- else -%}
+        <span class="aji-brand__text">{{ shop.name | escape }}</span>
+      {%- endif -%}
+    </a>
+
+    {%- if menu.links.size > 0 -%}
+      <nav class="aji-nav" aria-label="{{ 'aji.main_navigation' | t }}">
+        {%- for link in menu.links -%}
+          <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+
+    <div class="aji-header__actions">
+      {%- if section.settings.shop_label != blank -%}
+        <a class="aji-header__shop" href="{{ section.settings.shop_link | default: routes.all_products_collection_url }}">
+          {{- section.settings.shop_label | escape -}}
+          {%- render 'aji-icon', name: 'can' -%}
+        </a>
+      {%- endif -%}
+      {%- if section.settings.show_account and shop.customer_accounts_enabled -%}
+        <a class="aji-header__icon" href="{{ routes.account_url }}">
+          {%- render 'aji-icon', name: 'user' -%}
+          <span class="visually-hidden">{{ 'customer.account_fallback' | t }}</span>
+        </a>
+      {%- endif -%}
+      <a class="aji-header__icon" href="{{ routes.cart_url }}" id="cart-icon-bubble">
+        {%- render 'aji-cart-icon' -%}
+      </a>
+      {%- if menu.links.size > 0 -%}
+        <details class="aji-menu">
+          <summary aria-label="{{ 'sections.header.menu' | t }}">
+            <svg class="aji-icon aji-menu__icon" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><path class="aji-menu__top" d="M5 11h22"/><path class="aji-menu__bottom" d="M5 21h16"/></svg>
+          </summary>
+          <nav class="aji-mobile-nav" aria-label="{{ 'aji.mobile_navigation' | t }}">
+            {%- for link in menu.links -%}
+              <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            {%- endfor -%}
+          </nav>
+        </details>
+      {%- endif -%}
+    </div>
+  </header>
+
+  {%- if settings.cart_type == 'notification' -%}
+    {%- render 'cart-notification', color_scheme: 'background-1' -%}
+  {%- endif -%}
+</div>
+
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    {% if logo %}
+      "logo": {{ logo | image_url: width: logo.width | prepend: "https:" | json }},
+    {% endif %}
+    "sameAs": [
+      {{ settings.social_twitter_link | json }},
+      {{ settings.social_facebook_link | json }},
+      {{ settings.social_pinterest_link | json }},
+      {{ settings.social_instagram_link | json }},
+      {{ settings.social_tiktok_link | json }},
+      {{ settings.social_tumblr_link | json }},
+      {{ settings.social_snapchat_link | json }},
+      {{ settings.social_youtube_link | json }},
+      {{ settings.social_vimeo_link | json }}
+    ],
+    "url": {{ request.origin | append: page.url | json }}
+  }
+</script>
+{%- if request.page_type == 'index' -%}
+  {%- assign potential_action_target = request.origin | append: routes.search_url | append: '?q={search_term_string}' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "http://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {{ potential_action_target | json }},
+        "query-input": "required name=search_term_string"
+      },
+      "url": {{ request.origin | append: page.url | json }}
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "AJI header",
+  "class": "aji-header-section",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "A logo on a white background blends into the cream header." },
+    { "type": "range", "id": "logo_width", "min": 60, "max": 160, "step": 4, "unit": "px", "label": "Logo width", "default": 96 },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "header", "content": "Shop button" },
+    { "type": "text", "id": "shop_label", "label": "Label", "default": "Shop AJI" },
+    { "type": "url", "id": "shop_link", "label": "Link" },
+    { "type": "header", "content": "Icons" },
+    { "type": "checkbox", "id": "show_account", "label": "Show account icon", "default": false }
+  ]
+}
+{% endschema %}
